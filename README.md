@@ -2,7 +2,9 @@
 
 Condensed study notes for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam, all in one Markdown file:
 
-👉 **[AIP-C01_Study_Notes.md](AIP-C01_Study_Notes.md)**
+👉 **[AIP-C01_Study_Notes.md](AIP-C01_Study_Notes.md)**: the full notes
+
+⚡ **[AIP-C01_Short_Notes.md](AIP-C01_Short_Notes.md)**: a short revision sheet for the days before the exam
 
 ## What's inside
 
