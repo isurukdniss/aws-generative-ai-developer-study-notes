@@ -1,10 +1,12 @@
 # AWS Certified Generative AI Developer – Professional (AIP-C01) Study Notes
 
-Condensed study notes for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam, all in one Markdown file:
+Condensed study notes for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam:
 
 👉 **[AIP-C01_Study_Notes.md](AIP-C01_Study_Notes.md)**: the full notes
 
 ⚡ **[AIP-C01_Short_Notes.md](AIP-C01_Short_Notes.md)**: a short revision sheet for the days before the exam
+
+🃏 **[AIP-C01_Flashcards.md](AIP-C01_Flashcards.md)**: 144 flashcards (also as [CSV for Anki](AIP-C01_Flashcards.csv))
 
 ## What's inside
 

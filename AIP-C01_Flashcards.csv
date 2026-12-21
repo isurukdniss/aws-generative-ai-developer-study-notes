@@ -1,0 +1,144 @@
+"Which Bedrock endpoint serves Converse, InvokeModel and CountTokens?",<code>bedrock-runtime</code>.,AIP-C01 Bedrock_basics
+"Which endpoint serves InvokeAgent, Retrieve, RetrieveAndGenerate and InvokeFlow?",<code>bedrock-agent-runtime</code>.,AIP-C01 Bedrock_basics
+What is the only required parameter of the Converse API?,<code>modelId</code>. A Prompt Management prompt can supply the messages.,AIP-C01 Bedrock_basics
+Where do model-specific parameters (e.g. top_k) go in a Converse request?,<code>additionalModelRequestFields</code>. Putting them in <code>inferenceConfig</code> returns HTTP 400.,AIP-C01 Bedrock_basics
+"How do you tag Converse requests (tenant, experiment) so the tags show up in invocation logs?",<code>requestMetadata</code> (up to 16 key-value pairs).,AIP-C01 Bedrock_basics
+Which IAM action does the Converse API need?,<code>bedrock:InvokeModel</code> (ConverseStream needs <code>bedrock:InvokeModelWithResponseStream</code>).,AIP-C01 Bedrock_basics
+How do you call a Prompt Management prompt with variables?,Converse with the prompt-version ARN as <code>modelId</code> plus <code>promptVariables</code>.,AIP-C01 Bedrock_basics
+Which API runs long jobs (minutes) asynchronously with output to S3?,<code>StartAsyncInvoke</code>.,AIP-C01 Bedrock_basics
+How do you check that a model supports streaming?,<code>GetFoundationModel</code> → <code>responseStreamingSupported</code>.,AIP-C01 Bedrock_basics
+How many images and documents can one Converse message hold?,Up to 20 images and 5 documents. Include a text block whenever documents are present.,AIP-C01 Bedrock_basics
+Is model access still requested per model?,No. Most serverless models are enabled by default; the first call starts a Marketplace subscription. Older Anthropic models need the FTU form.,AIP-C01 Bedrock_basics
+Order the model adaptation options from cheapest to most expensive.,Prompt engineering → RAG → distillation → fine-tuning → continued pre-training.,AIP-C01 Customization
+What data does supervised fine-tuning need?,"Labeled JSONL in S3 (prompt/completion, or the Converse message format for chat models).",AIP-C01 Customization
+What is model distillation?,"A large teacher model generates responses that fine-tune a smaller student model, giving near-teacher accuracy at student cost.",AIP-C01 Customization
+What does reinforcement fine-tuning (RFT) use instead of labeled pairs?,Reward functions: Lambda graders or model-as-a-judge graders.,AIP-C01 Customization
+What is LoRA?,A PEFT method that trains small low-rank matrices while the base model stays unchanged. QLoRA applies it to a quantized model.,AIP-C01 Customization
+Two ways to serve a custom model in Bedrock?,"Provisioned Throughput, or an on-demand custom model deployment (Nova and Llama 3.3 70B based models).",AIP-C01 Customization
+How do you serve a model trained in SageMaker serverlessly on Bedrock?,Bedrock Custom Model Import.,AIP-C01 Customization
+How do you protect sensitive fine-tuning data in transit?,Run the job in a VPC with PrivateLink.,AIP-C01 Customization
+Managed KB vs customer-managed KB?,"Managed: AWS runs storage, indexing and retrieval, with connectors and document-level ACLs. Customer-managed: you pick and run the vector store and control parsing and chunking.",AIP-C01 RAG_and_Knowledge_Bases
+Retrieve vs RetrieveAndGenerate?,"Retrieve returns chunks only (debugging, custom generation). RetrieveAndGenerate runs managed RAG with citations.",AIP-C01 RAG_and_Knowledge_Bases
+Which API turns natural language into SQL for a structured KB?,<code>GenerateQuery</code> (Redshift structured data store).,AIP-C01 RAG_and_Knowledge_Bases
+How do you refresh a KB after source changes?,"<code>StartIngestionJob</code> (incremental sync), then poll <code>GetIngestionJob</code> until COMPLETE.",AIP-C01 RAG_and_Knowledge_Bases
+What is Bedrock's default chunk size?,About 300 tokens.,AIP-C01 RAG_and_Knowledge_Bases
+How does hierarchical chunking work?,"Searches small child chunks, then returns their larger parent chunks for context.",AIP-C01 RAG_and_Knowledge_Bases
+What is the downside of semantic chunking?,"It uses a foundation model at ingestion, so it costs more.",AIP-C01 RAG_and_Knowledge_Bases
+How do you plug in your own chunking logic?,"<code>chunkingStrategy = NONE</code> plus a Lambda custom transformation at <code>POST_CHUNKING</code>, with an intermediate S3 bucket.",AIP-C01 RAG_and_Knowledge_Bases
+What happens to page-number citations with no chunking?,They're lost.,AIP-C01 RAG_and_Knowledge_Bases
+How must a metadata sidecar file be named?,"<code><fileName>.<ext>.metadata.json</code>, e.g. <code>report.pdf.metadata.json</code> (under 10 KB).",AIP-C01 RAG_and_Knowledge_Bases
+What does <code>includeForEmbedding</code> do?,Adds a metadata field to the embedded text so it affects similarity. Other fields stay filter-only.,AIP-C01 RAG_and_Knowledge_Bases
+Are S3 object tags used for KB metadata filtering?,No. Only sidecar metadata files.,AIP-C01 RAG_and_Knowledge_Bases
+Exact product codes rank too low in results. Fix?,<code>overrideSearchType = HYBRID</code> plus reranking (<code>rerankingConfiguration</code>).,AIP-C01 RAG_and_Knowledge_Bases
+Which reranker models does Bedrock offer?,Amazon Rerank 1.0 and Cohere Rerank 3.5 (only Cohere in us-east-1).,AIP-C01 RAG_and_Knowledge_Bases
+Titan Text Embeddings V2 dimensions?,"1024 (default), 512 or 256. Float or binary.",AIP-C01 RAG_and_Knowledge_Bases
+Where can binary embeddings be stored for a KB?,Only OpenSearch (Serverless or managed).,AIP-C01 RAG_and_Knowledge_Bases
+Retrieve-only RAG evaluation metrics?,Context relevance and context coverage (coverage needs reference responses). Single turn only.,AIP-C01 RAG_and_Knowledge_Bases
+Retrieve-and-generate evaluation: max turns and key metrics?,"Up to 5 turns. Correctness, completeness, faithfulness, citation precision and coverage.",AIP-C01 RAG_and_Knowledge_Bases
+How do you evaluate an external (non-Bedrock) RAG system?,Bring your own inference responses in the dataset. Bedrock skips the invoke step.,AIP-C01 RAG_and_Knowledge_Bases
+Name the six guardrail policy types.,"Content filters, denied topics, word filters, sensitive information filters, contextual grounding checks, Automated Reasoning checks.",AIP-C01 Guardrails
+Content filter categories?,"Hate, Insults, Sexual, Violence, Misconduct, Prompt Attack.",AIP-C01 Guardrails
+Filter strength Medium blocks which confidence levels?,Medium and High (strength = the lowest confidence that's blocked).,AIP-C01 Guardrails
+Which action only reports findings without blocking?,Detect mode (<code>NONE</code>).,AIP-C01 Guardrails
+Which guardrail action replaces PII with tags like {NAME}?,Mask (sensitive information filters only).,AIP-C01 Guardrails
+What does the contextual grounding check score?,Grounding (response vs source) and relevance (response vs query) against your thresholds.,AIP-C01 Guardrails
+What do Automated Reasoning checks do?,"Validate responses against rules with formal logic. Detect only, no streaming, English (US).",AIP-C01 Guardrails
+Which tier is needed for prompt-leakage detection?,Standard tier (which requires cross-Region inference).,AIP-C01 Guardrails
+How do you check text with a guardrail without calling a model?,<code>ApplyGuardrail</code> (source INPUT or OUTPUT).,AIP-C01 Guardrails
+Does a Converse guardrail check tool results?,No. Run <code>ApplyGuardrail</code> on tool and partner text before feeding it back.,AIP-C01 Guardrails
+What's required for the prompt-attack filter on InvokeModel?,Wrap user input in guardContent tags.,AIP-C01 Guardrails
+How do you force every caller to use an approved guardrail?,"IAM condition key <code>bedrock:GuardrailIdentifier</code>, or Organizations Bedrock policies.",AIP-C01 Guardrails
+Does guardrail masking clean invocation logs?,No. Logs and traces can still contain the original PII.,AIP-C01 Guardrails
+Prompt Management variable syntax?,<code>{{variable}}</code>.,AIP-C01 Prompts_Flows_and_data
+What should production use: a prompt draft or a version?,A version (an immutable snapshot).,AIP-C01 Prompts_Flows_and_data
+How do you deploy a Bedrock Flow?,Publish a version and invoke an alias.,AIP-C01 Prompts_Flows_and_data
+Which Flow node routes on business rules?,The Condition node.,AIP-C01 Prompts_Flows_and_data
+"Flows or Step Functions for human approval, retries and long waits?",Step Functions.,AIP-C01 Prompts_Flows_and_data
+Temperature vs top-p?,"Temperature controls randomness; top-p samples from the smallest token set reaching cumulative probability P. Tune one, not both.",AIP-C01 Prompts_Flows_and_data
+What does Bedrock Data Automation produce?,"Structured output from documents, images, video and audio, using standard output or custom Blueprints in a Project.",AIP-C01 Prompts_Flows_and_data
+BDA async document limits?,"500 MB and 3,000 pages (sync: 10 pages, 50 MB).",AIP-C01 Prompts_Flows_and_data
+Transcribe: custom vocabulary vs custom language model?,Vocabulary fixes specific terms; a CLM learns domain context. Vocabulary display forms are ignored when a CLM is active.,AIP-C01 Prompts_Flows_and_data
+How do you transcribe audio in an unknown language?,Transcribe <code>IdentifyLanguage</code>.,AIP-C01 Prompts_Flows_and_data
+Which Comprehend Medical API finds only PHI?,<code>DetectPHI</code>.,AIP-C01 Prompts_Flows_and_data
+How do you split good and bad records in a Glue ETL job?,Glue Data Quality (DQDL) with row-level outputs.,AIP-C01 Prompts_Flows_and_data
+"Cheapest vector store for a huge, rarely queried corpus?",S3 Vectors (up to 90% cheaper).,AIP-C01 Vector_stores
+Vector store for spiky traffic with no clusters to manage?,OpenSearch Serverless.,AIP-C01 Vector_stores
+Vector store when you need SQL joins and transactions with vectors?,Aurora PostgreSQL + pgvector (0.5.0+ and the Data API for KBs).,AIP-C01 Vector_stores
+Vector store for graph relationships (GraphRAG)?,Neptune Analytics.,AIP-C01 Vector_stores
+Chat history and app data are already in DynamoDB. Vector store?,DynamoDB vector indexes (on-demand mode only).,AIP-C01 Vector_stores
+Store for a microsecond semantic cache?,ElastiCache for Valkey or MemoryDB.,AIP-C01 Vector_stores
+OpenSearch shard size for latency-sensitive search vs write-heavy?,10–30 GiB vs 30–50 GiB.,AIP-C01 Vector_stores
+When must you choose OpenSearch's primary shard count?,Before ingestion; changing it needs a reindex.,AIP-C01 Vector_stores
+HNSW parameters and their effect?,"M (edges; recall vs memory), ef_construction (graph quality vs indexing speed), ef_search (recall vs query speed).",AIP-C01 Vector_stores
+Can OpenSearch Serverless scale to zero?,Collection groups can (minimum 0 OCUs). Classic collections need 2 indexing + 2 search OCUs.,AIP-C01 Vector_stores
+S3 Vectors batch size per put?,Up to 500 vectors.,AIP-C01 Vector_stores
+Is Kendra still the answer for 'respect existing ACLs'?,"It's the classic answer, but Kendra closed to new customers in July 2026. Current: a Managed KB with document-level permissions.",AIP-C01 Vector_stores
+Five multi-agent patterns?,"Orchestrator–workers, routing, parallelization (sectioning/voting), prompt chaining, evaluator–optimizer.",AIP-C01 Agents
+What is ReAct?,"Reason + Act: think, call a tool, observe, replan.",AIP-C01 Agents
+AgentCore Runtime container contract?,Listen on <code>0.0.0.0:8080</code> with <code>POST /invocations</code> and <code>GET /ping</code>. ARM64 by default.,AIP-C01 Agents
+What does AgentCore Gateway do?,"Turns APIs, Lambda and OpenAPI/Smithy definitions into MCP tools, with semantic tool selection.",AIP-C01 Agents
+Gateway tool names arrive with what prefix?,The target name (<code>target___tool</code>). Strip it before dispatching.,AIP-C01 Agents
+AgentCore Identity: inbound vs outbound auth?,Inbound: IAM SigV4 or a JWT (not both). Outbound: OAuth tokens or API keys.,AIP-C01 Agents
+AgentCore Policy language and default?,"Cedar, deny by default. Modes: <code>ENFORCE</code> or <code>LOG_ONLY</code>.",AIP-C01 Agents
+AgentCore Memory long-term strategies?,"Semantic, user preference, summary, episodic.",AIP-C01 Agents
+Three AgentCore Evaluations modes?,"On-demand <code>Evaluate</code> API, batch jobs over CloudWatch Logs, online evaluation of live traffic.",AIP-C01 Agents
+Recommended way to build new agents now that Agents Classic is closed?,The AgentCore harness (or code-defined agents on AgentCore Runtime).,AIP-C01 Agents
+Which OpenAPI version do Bedrock Agents action groups need?,OpenAPI 3.0.0 (not 3.1).,AIP-C01 Agents
+How does a Bedrock Agent ask the user to confirm a sensitive action?,<code>x-requireConfirmation</code> on the operation.,AIP-C01 Agents
+How do you produce an audit trail of an agent's steps?,"<code>InvokeAgent</code> with <code>enableTrace = true</code>, and persist the trace events.",AIP-C01 Agents
+How long can Bedrock Agents keep session summaries?,1–365 days (default 30).,AIP-C01 Agents
+MCP transport and message format?,JSON-RPC 2.0 over stdio (local) or streamable HTTP (remote).,AIP-C01 Agents
+Strands vs Agent Squad?,Strands: a single agent's tool loop. Agent Squad: intent classification and routing to agents.,AIP-C01 Agents
+Prompt caching: where does dynamic content go?,"At the end, after the static cached prefix.",AIP-C01 Cost_and_performance
+Prompt cache TTL?,"5 minutes for most models, reset on each hit; recent Claude models also offer 1 hour.",AIP-C01 Cost_and_performance
+Converse field for a prompt cache checkpoint?,"A <code>cachePoint</code> block in <code>system</code>, <code>tools</code> or <code>messages</code>.",AIP-C01 Cost_and_performance
+Prompt caching vs semantic caching?,Prompt caching reuses a prefix but always generates a fresh answer. Semantic caching returns a stored answer for a similar question.,AIP-C01 Cost_and_performance
+Name the four service tiers.,"Reserved (99.5% target, 1/3 months), Priority, Standard (default), Flex (discounted, slower).",AIP-C01 Cost_and_performance
+Provisioned Throughput commitment options?,"None, 1 month or 6 months.",AIP-C01 Cost_and_performance
+Does Provisioned Throughput work with cross-Region inference or batch?,No to both.,AIP-C01 Cost_and_performance
+How much cheaper is batch inference?,50% below on-demand.,AIP-C01 Cost_and_performance
+Geographic vs global cross-Region inference?,Geographic keeps data in a geography (residency). Global uses any commercial Region and is ~10% cheaper.,AIP-C01 Cost_and_performance
+SCP needed for global cross-Region inference?,"Allow <code>aws:RequestedRegion = ""unspecified""</code>.",AIP-C01 Cost_and_performance
+SCP needed for a geographic inference profile?,Allow every destination Region in the profile.,AIP-C01 Cost_and_performance
+How do you turn on latency-optimized inference?,"<code>performanceConfig = {latency: ""optimized""}</code> (preview; Nova Pro, Claude 3.5 Haiku, Llama 3.1 70B/405B).",AIP-C01 Cost_and_performance
+What does Intelligent Prompt Routing do?,"Routes between models in one family (Nova, Llama) by predicted quality difference, with a fallback model.",AIP-C01 Cost_and_performance
+Token throttling with small outputs. First fix?,Lower <code>maxTokens</code> (quotas reserve against it) and prune context.,AIP-C01 Cost_and_performance
+Is CountTokens free?,"Yes, and the count matches what you'd be billed.",AIP-C01 Cost_and_performance
+CloudWatch metric for first-token latency?,<code>TimeToFirstToken</code> (streaming APIs only).,AIP-C01 Monitoring_and_evaluation
+"How do you alarm on all Bedrock errors, including ones before a model was identified?",Query the metrics without the <code>ModelId</code> dimension.,AIP-C01 Monitoring_and_evaluation
+Where do invocation log bodies over 100 KB go?,Only to S3.,AIP-C01 Monitoring_and_evaluation
+Must invocation logging be enabled per Region?,Yes.,AIP-C01 Monitoring_and_evaluation
+KB metrics namespace? Is there a latency metric?,"<code>AWS/Bedrock/KnowledgeBases</code>; no latency metric, so use X-Ray traces.",AIP-C01 Monitoring_and_evaluation
+ROUGE vs BLEU vs BERTScore?,ROUGE = recall (summaries). BLEU = precision (translation). BERTScore = semantic similarity.,AIP-C01 Monitoring_and_evaluation
+Bedrock automatic evaluation metrics?,"Accuracy, robustness, toxicity.",AIP-C01 Monitoring_and_evaluation
+LLM-as-a-judge needs which two models?,A generator model and an evaluator (judge) model.,AIP-C01 Monitoring_and_evaluation
+Human evaluation limits?,"Private work team (up to 50 workers), up to 2 inference sources per job.",AIP-C01 Monitoring_and_evaluation
+How do you check fairness without human workers?,The BOLD dataset with <code>Builtin.Stereotyping</code>.,AIP-C01 Monitoring_and_evaluation
+Who called Bedrock vs what was said?,CloudTrail vs model invocation logs.,AIP-C01 Monitoring_and_evaluation
+Managed detection of anomalous model use?,GuardDuty AI Protection.,AIP-C01 Monitoring_and_evaluation
+What's replacing the X-Ray SDK?,OpenTelemetry (ADOT). The X-Ray SDK/daemon has been in maintenance mode since Feb 2026.,AIP-C01 Monitoring_and_evaluation
+Switch models without a redeploy?,AWS AppConfig.,AIP-C01 App_building_blocks
+API Gateway REST integration timeout?,29 seconds (HTTP APIs: 30 s).,AIP-C01 App_building_blocks
+REST API vs HTTP API?,"REST: usage plans, API keys, validators, WAF, caching. HTTP: simpler and cheaper, JWT auth.",AIP-C01 App_building_blocks
+WebSocket API connection limits?,"2 hours max connection, 10 minutes idle.",AIP-C01 App_building_blocks
+API Gateway default account throttle?,"10,000 RPS with a 5,000 burst per Region.",AIP-C01 App_building_blocks
+Lambda max duration and default concurrency?,"15 minutes and 1,000 per Region.",AIP-C01 App_building_blocks
+Step Functions Standard vs Express?,"Standard: up to 1 year, exactly-once, history. Express: up to 5 minutes, at-least-once.",AIP-C01 App_building_blocks
+Step Functions payload limit and workaround?,256 KiB; store data in S3 and pass a pointer.,AIP-C01 App_building_blocks
+Step Functions human approval pattern?,"A <code>.waitForTaskToken</code> callback task, then <code>SendTaskSuccess</code>/<code>SendTaskFailure</code>.",AIP-C01 App_building_blocks
+SQS → Lambda delivery guarantee?,At-least-once; use idempotency keys.,AIP-C01 App_building_blocks
+SageMaker safe rollout options?,"Deployment guardrails (all-at-once, canary, linear, auto-rollback) and shadow tests.",AIP-C01 App_building_blocks
+Autoscale a SageMaker LLM endpoint when token counts vary?,Target tracking on a custom tokens-per-instance metric.,AIP-C01 App_building_blocks
+SageMaker Clarify vs Model Monitor?,"Clarify: bias and explainability. Model Monitor: drift in data, model quality, bias and attribution.",AIP-C01 App_building_blocks
+Human review of low-confidence predictions?,Amazon A2I.,AIP-C01 App_building_blocks
+Private access to Bedrock from a VPC?,A <code>bedrock-runtime</code> interface VPC endpoint (PrivateLink) with an endpoint policy.,AIP-C01 Security_and_governance
+Which services have gateway endpoints?,Only S3 and DynamoDB (free).,AIP-C01 Security_and_governance
+Service that finds PII in S3?,Amazon Macie.,AIP-C01 Security_and_governance
+Config vs CloudTrail vs CloudWatch?,"Config: what changed. CloudTrail: who called what. CloudWatch: metrics, logs, alarms.",AIP-C01 Security_and_governance
+Control Tower control types?,"Preventive (SCPs), detective (Config rules), proactive (CloudFormation hooks).",AIP-C01 Security_and_governance
+Is Audit Manager a compliance certification?,No. It collects evidence (e.g. the GenAI Best Practices Framework).,AIP-C01 Security_and_governance
+Does changing ModelCardStatus create a new Model Card version?,No. Only content edits do.,AIP-C01 Security_and_governance
+GenAI Security Scoping Matrix scopes 1–5?,"Consumer app, enterprise app, pre-trained model, fine-tuned model, self-trained model.",AIP-C01 Security_and_governance
+Who is responsible for preventing prompt injection?,The customer (shared responsibility model).,AIP-C01 Security_and_governance
+Eight responsible AI dimensions?,"Fairness, explainability, privacy & security, safety, controllability, veracity & robustness, governance, transparency.",AIP-C01 Security_and_governance
+Give a workforce access only to approved models across accounts?,IAM Identity Center permission sets listing the approved model ARNs.,AIP-C01 Security_and_governance
