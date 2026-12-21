@@ -802,20 +802,22 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 
 ## 9. Managing Models with SageMaker AI
 
+> **Availability change (checked December 2026):** since **July 30, 2026**, these SageMaker AI features are **closed to new customers** (existing customers keep using them; no new features): **Clarify, Model Monitor, Ground Truth, A2I, Role Manager**, Debugger, Geospatial, Mechanical Turk and Studio Lab. **Ground Truth Plus reached end of support on June 30, 2026.** The exam guide may still name Clarify, Model Monitor and A2I as answers, so learn what they do, but expect newer material to point to the replacements noted below.
+
 - Covers the full ML workflow: prepare data → train/evaluate → deploy. Training and inference images come from **ECR**; data and model artifacts live in **S3**.
 - **Processing jobs:** copy from S3 → processing container → back to S3.
-- **Deployment:** persistent **real-time endpoints**, **Batch Transform** (whole datasets), **asynchronous inference** (when latency doesn't matter), inference pipelines, autoscaling.
+- **Deployment:** persistent **real-time endpoints**, **serverless inference** (intermittent traffic, scales to zero), **Batch Transform** (whole datasets, offline), **asynchronous inference** (queued requests with payloads up to **1 GB** and processing up to **1 hour**; input/output in S3, optional SNS notification, can scale to zero), inference pipelines, autoscaling.
 - **Deployment guardrails** (blue/green): **All at once**, **Canary** (a small slice first), **Linear** (equal steps), with **auto-rollback**. **Shadow tests** compare a shadow variant with production before you promote it.
 - **Multi-model / multi-container endpoints**, and **Inference Components** (each model gets its own scaling policy).
 - **Bedrock Custom Model Import:** train in SageMaker, then serve **serverless on Bedrock**.
 - Model servers: TorchServe, **DJL Serving** (built by Amazon, so likely on the exam), Triton, Deep Learning Containers.
 - **Compression:** quantization, pruning, **knowledge distillation** (train a small model from a large one). Avoid premature optimization.
 - **JumpStart:** one-click open-source models. **Feature Store:** online and offline features. **Neo:** compile a model once and run it on edge devices (ARM, Intel, Nvidia), deployed via **IoT Greengrass**. (**Edge Manager was discontinued on April 26, 2024**; if it appears in an answer, it's probably a distractor.)
-- **Ground Truth:** human data labeling (Mechanical Turk, your own team, vendors) with active learning that cuts labeling cost by up to 70%. **Ground Truth Plus** is a turnkey managed labeling service.
-- **Model Monitor:** scheduled jobs that alert via CloudWatch on **data quality drift, model quality drift, bias drift and feature attribution drift** (NDCG) against a baseline.
-- **Clarify:** bias detection (pre-training metrics: Class Imbalance, DPL, KL/JS divergence, Lp, TVD, KS, CDD) plus explainability (feature importance).
+- **Ground Truth:** human data labeling (Mechanical Turk, your own private team, vendors) with **automated data labeling** (active learning) that cuts labeling cost by up to 70%. *Closed to new customers since July 30, 2026.* **Ground Truth Plus** (turnkey managed labeling) **reached end of support on June 30, 2026**.
+- **Model Monitor:** scheduled jobs that alert via CloudWatch on **data quality drift, model quality drift, bias drift and feature attribution drift** (NDCG) against a baseline. *Closed to new customers since July 30, 2026.* AWS's suggested replacement: the open-source **SageMaker AI monitoring solutions** (aws-samples; SageMaker MLflow, Evidently AI, Athena, Lambda, EventBridge) + **QuickSight** dashboards + **CloudWatch**.
+- **Clarify:** bias detection (pre-training metrics: Class Imbalance, DPL, KL/JS divergence, Lp, TVD, KS, CDD) plus explainability (feature importance). *Closed to new customers since July 30, 2026.* AWS's suggested replacement: compute the same bias metrics yourself (pandas/scikit-learn), the open-source **SHAP** library, **SageMaker MLflow**, CloudWatch, QuickSight and **Bedrock Evaluations** (for FM evaluation).
 - **Model Registry:** model catalog, versions, **approval status**, CI/CD deployment.
-- **ML Lineage Tracking:** entities (trial component, trial, experiment, context, action, artifact, association). `LineageQuery` API. **Cross-account lineage** with `AddAssociation` + RAM.
+- **ML Lineage Tracking:** entities (trial component, trial, experiment, context, action, artifact, association). `QueryLineage` API. **Cross-account lineage**: share your account's **default lineage group** through **AWS RAM** (all entities or none); the other account accepts the share. (`AddAssociation` links entities; it isn't the sharing mechanism.)
 - **SageMaker Unified Studio:** one interface for data, analytics and AI (Bedrock, Q, QuickSight, notebooks), organized into domains and projects.
 - **SageMaker Pipelines:** DAG-based ML workflows. **Managed MLflow** in SageMaker handles tracking, tracing and evaluation.
 
@@ -837,22 +839,24 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - **Feature Store:**
   - A central repository for ML features, ingested by streaming or batch.
   - **Online store** for low-latency real-time inference; **offline store** in S3 for training.
-  - The offline store **creates a Glue Data Catalog automatically** and is queried with **Athena**.
+  - The offline store (S3) **creates a Glue Data Catalog table automatically** and is queried with **Athena**. Table format: **AWS Glue (default) or Apache Iceberg**.
   - Feature groups are tagged and searchable for reuse.
 - **SageMaker Clarify:**
   - Detects **pre-training data bias** and **post-training (model) bias**.
   - Provides **explainability**: which features drove a prediction (SHAP-based feature attribution).
-  - Also used for FM evaluation with JumpStart.
+  - Also used for FM evaluation with JumpStart (needs the new Studio experience).
+  - *Closed to new customers since July 30, 2026* (see above).
 - **Model Monitor:**
   - **Data quality:** drift from the baseline in statistics, missing columns and nulls.
   - **Model quality:** accuracy and precision against ground truth.
   - Also monitors bias drift and feature-attribution drift.
+  - *Closed to new customers since July 30, 2026* (see above).
 - **ML governance:**
-  - **Role Manager:** preconfigured persona-based IAM roles.
+  - **Role Manager:** preconfigured persona-based IAM roles. *Closed to new customers since July 30, 2026*; replace with IAM roles, **IAM Identity Center** permission sets, **IAM Access Analyzer** policy generation and CloudFormation/CDK.
   - **Model Cards:** document intended uses, risk ratings and training details.
   - **Model Dashboard:** a central view of all models in the account.
 - **Amazon A2I:**
-  - Human review when a model's **confidence is low**, or for ongoing audits.
+  - Human review when a model's **confidence is low**, or for random-sample audits. *Closed to new customers since July 30, 2026.*
   - Built-in integration with **Textract** (forms, claims, prescriptions) and **Rekognition** (content moderation).
 
 ---
@@ -1127,9 +1131,9 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - Deploy an agent from any framework serverlessly → **AgentCore Runtime**
 - Agent's own OAuth credentials to third-party tools → **AgentCore Identity**
 - Audit who called Bedrock → **CloudTrail**; prompt and response content → **model invocation logs**
-- Bias or explainability → **SageMaker Clarify**; drift → **Model Monitor**
+- Bias or explainability → **SageMaker Clarify**; drift → **Model Monitor** (both closed to new customers since July 30, 2026; still possible exam answers)
 - Safe model rollout → **SageMaker deployment guardrails** (canary/linear) or **shadow tests**
-- Human review of low-confidence output → **A2I**
+- Human review of low-confidence output → **A2I** (closed to new customers since July 30, 2026)
 - Employees asking questions of company data with SSO and permissions → **Amazon Q Business** (older questions) / **AWS Quick** (Q Business is closed to new customers)
 - Enterprise search with existing ACLs → **Kendra** (older questions) / **Bedrock Managed KB** (Kendra is closed to new customers)
 - Agent session summaries kept for N days (Agents Classic memory) → configure **1–365 days**

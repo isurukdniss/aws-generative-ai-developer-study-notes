@@ -307,7 +307,7 @@ Instrument with an AI coding assistant (Omni skills), the IDE extension, or manu
 |---|---|
 | **vLLM on EKS/ECS** | **AI Inference Insights** (Omni, ECS + EKS) / **Accelerated Compute Insights** (console, EKS only). Engine metrics (`vllm:` prefix): request rate, token throughput, **TTFT**, end-to-end latency, **queue depth**, **KV cache usage**. GPU via **NVIDIA DCGM exporter**: utilization, memory, power, temperature. Fleet page ranked by **fault rate**, TTFT p95 |
 | Setup on EKS | **CloudWatch Observability add-on** (`amazon-cloudwatch-observability`) with OTel Container Insights. No app code changes |
-| **SageMaker endpoints** | CloudWatch `ModelLatency` (model only), `OverheadLatency` (SageMaker), `Invocations`, `Invocation4XX/5XXErrors`, CPU/GPU/memory utilization; **SageMaker Model Monitor** for data/model quality drift, bias and explainability (with Clarify); CloudWatch **SageMaker Insights** dashboards |
+| **SageMaker endpoints** | CloudWatch `ModelLatency` (model only), `OverheadLatency` (SageMaker), `Invocations`, `Invocation4XX/5XXErrors`, CPU/GPU/memory utilization; **SageMaker Model Monitor** for data/model quality drift, bias and explainability (with Clarify); both closed to new customers since July 30, 2026; CloudWatch **SageMaker Insights** dashboards |
 | Inference components | Per-component metrics and auto scaling on `InvocationsPerCopy` |
 
 ---
@@ -366,7 +366,7 @@ Instrument with an AI coding assistant (Omni skills), the IDE extension, or manu
 | "KB ingestion failures per file" | KB **APPLICATION_LOGS** |
 | "how often guardrail blocks" | **`InvocationsIntervened`** |
 | "vLLM / GPU on EKS metrics" | CloudWatch Observability add-on → **Accelerated Compute / AI Inference Insights** |
-| "SageMaker data drift" | **SageMaker Model Monitor** |
+| "SageMaker data drift" | **SageMaker Model Monitor** (closed to new customers since July 30, 2026; replacement: open-source SageMaker monitoring solutions + QuickSight + CloudWatch) |
 | "detect credential misuse on Bedrock" | **GuardDuty** (AI Protection) |
 
 **Traps**
