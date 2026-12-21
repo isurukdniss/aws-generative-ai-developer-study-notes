@@ -16,6 +16,7 @@ Condensed study notes for the **AWS Certified Generative AI Developer – Profes
 
 🔀 **[AWS_Step_Functions_Notes.md](AWS_Step_Functions_Notes.md)**: a deep dive on AWS Step Functions, written from the Step Functions Developer Guide
 🔭 **[AWS_GenAI_Observability_Notes.md](AWS_GenAI_Observability_Notes.md)**: a deep dive on monitoring, tracing, logging, auditing and evaluating GenAI workloads (Bedrock metrics and logs, CloudTrail, OpenTelemetry/X-Ray, AgentCore Observability, CloudWatch GenAI Observability), written from the Bedrock, AgentCore and CloudWatch guides
+🗺️ **[AIP-C01_Exam_Guide_Coverage.md](AIP-C01_Exam_Guide_Coverage.md)**: every task in the official exam guide mapped to these notes, with gap-filler notes, in-scope services to know and out-of-scope services to rule out
 
 ## What's inside
 

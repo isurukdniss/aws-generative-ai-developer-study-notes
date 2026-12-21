@@ -1,7 +1,7 @@
 # AWS Certified Generative AI Developer – Professional (AIP-C01)
 ## Study Notes (condensed from the course slides)
 
-> **Exam format:** 75 questions, ~170 min (3 hrs). Aim for 2–2.5 min/question; flag and come back. $300.
+> **Exam format:** 75 questions (**65 scored + 10 unscored**, not identified), ~170 min (3 hrs). Multiple choice and multiple response; no penalty for guessing. Scaled score 100–1,000, **pass = 750**, compensatory (pass overall, not per domain). Domain weights: **D1 31%, D2 26%, D3 20%, D4 12%, D5 11%**. Aim for 2–2.5 min/question; flag and come back. $300. See the [exam guide coverage map](AIP-C01_Exam_Guide_Coverage.md).
 > **Target candidate:** 2+ yrs AWS/ML, 1+ yr hands-on GenAI. *Not* required: model training, advanced ML, feature engineering.
 > **Homework:** read the **AWS Well-Architected Generative AI Lens**; the exam references it directly.
 
@@ -1190,6 +1190,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - Watch for **cross-account**, **data residency**, **least privilege**, **PII/PHI** and **document-level permissions** cues.
 - Prep resources: AWS Skill Builder (Standard Exam Prep Plan + the 20-question official practice set), the full practice exam, the official exam guide, the Well-Architected GenAI Lens. Take the practice exams repeatedly.
 - Before the exam, review evaluation metrics (ROUGE, BLEU, BERTScore) and any services that are new to you.
+- Check every exam-guide task against [AIP-C01_Exam_Guide_Coverage.md](AIP-C01_Exam_Guide_Coverage.md), which also lists in-scope services these notes barely cover and out-of-scope services to rule out.
 
 ---
 
