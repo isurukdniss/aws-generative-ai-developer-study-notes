@@ -15,6 +15,7 @@ Condensed study notes for the **AWS Certified Generative AI Developer – Profes
 🚪 **[AWS_API_Gateway_Notes.md](AWS_API_Gateway_Notes.md)**: a deep dive on Amazon API Gateway, written from the API Gateway Developer Guide
 
 🔀 **[AWS_Step_Functions_Notes.md](AWS_Step_Functions_Notes.md)**: a deep dive on AWS Step Functions, written from the Step Functions Developer Guide
+🔭 **[AWS_GenAI_Observability_Notes.md](AWS_GenAI_Observability_Notes.md)**: a deep dive on monitoring, tracing, logging, auditing and evaluating GenAI workloads (Bedrock metrics and logs, CloudTrail, OpenTelemetry/X-Ray, AgentCore Observability, CloudWatch GenAI Observability), written from the Bedrock, AgentCore and CloudWatch guides
 
 ## What's inside
 
