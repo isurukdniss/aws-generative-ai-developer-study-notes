@@ -1099,7 +1099,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 
 | Option | Choose when |
 |---|---|
-| **API Gateway HTTP API** | Simple, cheapest, low latency, JWT auth |
+| **API Gateway HTTP API** | Simple, cheapest, low latency, JWT auth (REST APIs also support JWT authorizers since Nov 2026). See [AWS_API_Gateway_Notes.md](AWS_API_Gateway_Notes.md) |
 | **API Gateway REST API** | You need **API keys, usage plans and quotas, per-client throttling**, WAF, request validation, caching |
 | **API Gateway WebSocket API** | Bidirectional streaming chat. Routes `$connect`, `$disconnect` and `$default`. **2-hour maximum connection** and **10-minute idle timeout**. Store connection IDs in **DynamoDB**. |
 | **Private API** | Internal only, reached through a VPC endpoint |
