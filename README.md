@@ -14,6 +14,8 @@ Condensed study notes for the **AWS Certified Generative AI Developer – Profes
 
 🚪 **[AWS_API_Gateway_Notes.md](AWS_API_Gateway_Notes.md)**: a deep dive on Amazon API Gateway, written from the API Gateway Developer Guide
 
+🔀 **[AWS_Step_Functions_Notes.md](AWS_Step_Functions_Notes.md)**: a deep dive on AWS Step Functions, written from the Step Functions Developer Guide
+
 ## What's inside
 
 The notes are a summary written from exam-prep course material and two practice exams. Every section has been checked against the official AWS documentation.

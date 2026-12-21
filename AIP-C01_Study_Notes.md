@@ -1080,7 +1080,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 | History | Built-in, auditable execution history | None. **Enable CloudWatch Logs.** |
 | Use for | Order processing, ETL, human-in-the-loop | High-volume microservice APIs, stream processing |
 
-- State types: **Task** (calls 220+ AWS services), **Choice**, **Parallel**, **Map** (the same step over many items), **Wait** (delay or approval), Pass, Succeed and Fail. Built-in retry and catch.
+- State types: **Task** (calls 400+ AWS services through SDK integrations, plus HTTPS APIs; see [AWS_Step_Functions_Notes.md](AWS_Step_Functions_Notes.md)), **Choice**, **Parallel**, **Map** (the same step over many items), **Wait** (delay or approval), Pass, Succeed and Fail. Built-in retry and catch.
 - **Maximum payload: 256 KB per state transition** (both types). Store larger data in S3 and pass a pointer.
 
 ### Reference architectures
