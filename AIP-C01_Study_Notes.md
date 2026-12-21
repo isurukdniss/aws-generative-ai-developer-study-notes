@@ -1091,7 +1091,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 
 | Option | Best for | Limits and notes |
 |---|---|---|
-| **Lambda** | Orchestration glue, KB calls, agent tools, pre/post-processing | **15-minute** maximum. Default concurrency **1,000** per Region. Not for hosting models. |
+| **Lambda** | Orchestration glue, KB calls, agent tools, pre/post-processing | **30-minute** maximum (15 when the exam was written). Default concurrency **1,000** per Region. Not for hosting models. See [AWS_Lambda_Notes.md](AWS_Lambda_Notes.md). |
 | **ECS/Fargate** (or EKS) | Long-running services, RAG ingestion pipelines, containerized apps | Fargate has no GPUs. Use ECS on EC2 for GPU hosting. |
 | **EC2** | Custom training and inference, self-hosted models | **Trainium = training**, **Inferentia = inference** (low-cost accelerators) |
 
@@ -1161,7 +1161,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 | CloudWatch Logs → S3 export | Batch; seconds to hours (course: up to 12 h). Use subscription filters for real time |
 | API Gateway integration timeout | REST 29 s (Regional/private can be raised); HTTP API 30 s |
 | WebSocket API | 2-hour maximum connection, 10-minute idle timeout |
-| Lambda | 15-minute maximum, default concurrency 1,000 |
+| Lambda | 30-minute maximum (was 15), default concurrency 1,000 |
 | Bedrock Reserved tier | 99.5% uptime target; 1- or 3-month term |
 | Bedrock Reserved tier minimum | 100K input TPM, 10K output TPM |
 | Provisioned Throughput | No commitment, 1 month or 6 months |

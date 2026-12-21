@@ -10,6 +10,8 @@ Condensed study notes for the **AWS Certified Generative AI Developer – Profes
 
 🏗️ **[AIP-C01_Architecture_Diagrams.md](AIP-C01_Architecture_Diagrams.md)**: 10 reference architectures for the patterns the practice exams tested most
 
+λ **[AWS_Lambda_Notes.md](AWS_Lambda_Notes.md)**: a deep dive on AWS Lambda, written from the Lambda Developer Guide
+
 ## What's inside
 
 The notes are a summary written from exam-prep course material and two practice exams. Every section has been checked against the official AWS documentation.

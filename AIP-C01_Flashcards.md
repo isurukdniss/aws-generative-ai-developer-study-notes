@@ -804,7 +804,7 @@ REST: usage plans, API keys, validators, WAF, caching. HTTP: simpler and cheaper
 
 <details><summary><b>Lambda max duration and default concurrency?</b></summary>
 
-15 minutes and 1,000 per Region.
+30 minutes now (15 when the exam was written) and 1,000 per Region.
 
 </details>
 

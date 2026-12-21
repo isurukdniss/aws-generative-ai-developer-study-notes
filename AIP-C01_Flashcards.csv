@@ -122,7 +122,7 @@ API Gateway REST integration timeout?,29 seconds (HTTP APIs: 30 s).,AIP-C01 App_
 REST API vs HTTP API?,"REST: usage plans, API keys, validators, WAF, caching. HTTP: simpler and cheaper, JWT auth.",AIP-C01 App_building_blocks
 WebSocket API connection limits?,"2 hours max connection, 10 minutes idle.",AIP-C01 App_building_blocks
 API Gateway default account throttle?,"10,000 RPS with a 5,000 burst per Region.",AIP-C01 App_building_blocks
-Lambda max duration and default concurrency?,"15 minutes and 1,000 per Region.",AIP-C01 App_building_blocks
+Lambda max duration and default concurrency?,"30 minutes now (15 when the exam was written) and 1,000 per Region.",AIP-C01 App_building_blocks
 Step Functions Standard vs Express?,"Standard: up to 1 year, exactly-once, history. Express: up to 5 minutes, at-least-once.",AIP-C01 App_building_blocks
 Step Functions payload limit and workaround?,256 KiB; store data in S3 and pass a pointer.,AIP-C01 App_building_blocks
 Step Functions human approval pattern?,"A <code>.waitForTaskToken</code> callback task, then <code>SendTaskSuccess</code>/<code>SendTaskFailure</code>.",AIP-C01 App_building_blocks

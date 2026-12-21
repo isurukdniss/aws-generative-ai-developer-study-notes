@@ -106,7 +106,7 @@ A one-sitting revision sheet for the **AWS Certified Generative AI Developer –
 
 ## 11. App building blocks
 - **API Gateway:** REST (usage plans, API keys, validators, WAF, streaming) vs HTTP (cheap, JWT) vs WebSocket (2 h max, 10 min idle). **29 s** integration timeout. Account default 10,000 RPS / 5,000 burst.
-- **Lambda:** 15 min max, 1,000 default concurrency, 6 MB sync payload. Async retries twice.
+- **Lambda:** 30 min max (15 when the exam was written), 1,000 default concurrency, 6 MB sync payload. Async retries twice.
 - **Step Functions:** Standard (1 year, exactly-once, history) vs Express (5 min, at-least-once). 256 KiB payload → S3 pointer. Human approval = **`.waitForTaskToken`** + `SendTaskSuccess`.
 - **AppConfig:** switch models without redeploying. **EventBridge:** schedules and sync triggers. **SQS:** decoupling (1 MiB, at-least-once → idempotency keys).
 - **SageMaker:** real-time / async / batch transform / serverless; deployment guardrails (canary, linear) and shadow tests; LMI containers; scale on tokens per instance; **Clarify** (bias, explainability), **Model Monitor** (drift), **Model Cards**, Model Registry, A2I.
