@@ -658,7 +658,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 
 ### Human-in-the-loop
 - Human augmentation (AI drafts, humans refine). **Escalate** low-confidence or high-risk cases to humans.
-- **Feedback loop:** API Gateway → Lambda → **DynamoDB** (indexed for later analysis, to compare models or variants). Amazon **A2I** handles human review.
+- **Feedback loop:** API Gateway → Lambda → **DynamoDB** (indexed for later analysis, to compare models or variants). Amazon **A2I** handles human review (A2I is closed to new customers since July 30, 2026).
 
 ---
 
@@ -922,7 +922,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 
 ### Responsible AI
 - Dimensions: Fairness, Explainability, Privacy & Security, Safety, Controllability, Veracity & Robustness, Governance, Transparency.
-- Tools: Bedrock evaluations and Guardrails, **SageMaker Clarify** (bias and explainability), Model Monitor, **A2I** (human review), **SageMaker ML Governance** (Role Manager, **Model Cards**, Model Dashboard).
+- Tools: Bedrock evaluations and Guardrails, **SageMaker Clarify** (bias and explainability), Model Monitor, **A2I** (human review), **SageMaker ML Governance** (Role Manager, **Model Cards**, Model Dashboard). Clarify, Model Monitor, A2I and Role Manager are closed to new customers since July 30, 2026 (see [section 9](#9-managing-models-with-sagemaker-ai)).
 
 ### Responsible AI: 8 dimensions and AWS tools
 
@@ -934,7 +934,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 | **Explainability** | Decisions can be traced and explained, for example loan approvals | **SageMaker Clarify** |
 | **Fairness** | No bias; diverse outputs | **SageMaker Clarify** (bias) |
 | **Transparency** | Tell stakeholders about the system's biases, ethics and regulatory status | **Model Cards**, AI Service Cards |
-| **Controllability** | Mechanisms to monitor and steer behavior | **Model Monitor**, A2I |
+| **Controllability** | Mechanisms to monitor and steer behavior | **Model Monitor**, A2I (both closed to new customers since July 30, 2026) |
 | **Governance** | Best practices across the AI supply chain | SageMaker ML Governance, Audit Manager |
 
 - **Watermarking isn't a Guardrails feature.** The Amazon image models (Titan Image Generator, Nova Canvas) embed an **invisible watermark** in generated images, and Bedrock offers watermark detection for them.
@@ -1024,7 +1024,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - **Customer engagement:** **Lex** (chatbots: intents and slots), **Connect** (contact center).
 - **Databases:** **DocumentDB** (MongoDB-compatible), **ElastiCache** (Redis, Memcached, and **Valkey with vector search** for semantic caching), **MemoryDB** (durable in-memory store; Valkey/Redis vector search with FLAT or HNSW), **Neptune** (graph; **Neptune Analytics** offers `vectors.topKByEmbedding`).
 - **Developer tools:** CDK (code → CloudFormation), SAM, CloudFormation, CLI/SDK, CodeArtifact.
-- **Machine learning:** **A2I** (human review of low-confidence predictions), **Kendra** (ML enterprise search with **document-level ACLs**; closed to new customers since July 2026, replaced by Bedrock Managed KBs), **Rekognition** (images and video, content moderation with `DetectModerationLabels`, Custom Labels), **Textract** (OCR, forms and tables), Transcribe.
+- **Machine learning:** **A2I** (human review of low-confidence predictions; closed to new customers since July 30, 2026), **Kendra** (ML enterprise search with **document-level ACLs**; closed to new customers since July 2026, replaced by Bedrock Managed KBs), **Rekognition** (images and video, content moderation with `DetectModerationLabels`, Custom Labels), **Textract** (OCR, forms and tables), Transcribe.
 - **Management:** Auto Scaling, **Cost Anomaly Detection**, **Cost Explorer**, Managed Grafana, **Systems Manager** (Session Manager, Parameter Store).
 - **Migration:** **DataSync** (bulk sync from on-premises), **Transfer Family** (SFTP/FTPS/FTP into S3 or EFS).
 - **Networking:** **CloudFront** (CDN with OAC), ALB, NLB and GWLB, **Global Accelerator** (anycast IPs, TCP/UDP, fast failover), Route 53.

@@ -109,7 +109,7 @@ A one-sitting revision sheet for the **AWS Certified Generative AI Developer –
 - **Lambda:** 30 min max (15 when the exam was written), 1,000 default concurrency, 6 MB sync payload. Async retries twice.
 - **Step Functions:** Standard (1 year, exactly-once, history) vs Express (5 min, at-least-once). 256 KiB payload → S3 pointer. Human approval = **`.waitForTaskToken`** + `SendTaskSuccess`.
 - **AppConfig:** switch models without redeploying. **EventBridge:** schedules and sync triggers. **SQS:** decoupling (1 MiB, at-least-once → idempotency keys).
-- **SageMaker:** real-time / async / batch transform / serverless; deployment guardrails (canary, linear) and shadow tests; LMI containers; scale on tokens per instance; **Clarify** (bias, explainability), **Model Monitor** (drift), **Model Cards**, Model Registry, A2I.
+- **SageMaker:** real-time / async / batch transform / serverless; deployment guardrails (canary, linear) and shadow tests; LMI containers; scale on tokens per instance; **Clarify** (bias, explainability), **Model Monitor** (drift), **Model Cards**, Model Registry, A2I. Clarify, Model Monitor, A2I, Ground Truth and Role Manager are closed to new customers since July 30, 2026; Ground Truth Plus ended June 30, 2026.
 
 ## 12. Security and governance
 - **IAM roles** (temporary credentials) for Bedrock, Lambda and agents. **Identity Center** permission sets listing approved model ARNs.
@@ -137,8 +137,8 @@ A one-sitting revision sheet for the **AWS Certified Generative AI Developer –
 | Rules on agent tool calls | AgentCore Policy (Cedar) |
 | Agent's own OAuth to third parties | AgentCore Identity |
 | Who called Bedrock / what was said | CloudTrail / invocation logs |
-| Bias, explainability / drift | Clarify / Model Monitor |
-| Low-confidence output to humans | A2I |
+| Bias, explainability / drift | Clarify / Model Monitor (closed to new customers July 30, 2026) |
+| Low-confidence output to humans | A2I (closed to new customers July 30, 2026) |
 | Employee assistant over company data | Q Business (classic) / AWS Quick |
 | Long inference beyond 29 s | Streaming, or ALB + ECS |
 | "Minimal operational overhead" | Managed / serverless option |

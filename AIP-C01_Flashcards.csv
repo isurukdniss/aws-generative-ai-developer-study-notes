@@ -129,8 +129,8 @@ Step Functions human approval pattern?,"A <code>.waitForTaskToken</code> callbac
 SQS → Lambda delivery guarantee?,At-least-once; use idempotency keys.,AIP-C01 App_building_blocks
 SageMaker safe rollout options?,"Deployment guardrails (all-at-once, canary, linear, auto-rollback) and shadow tests.",AIP-C01 App_building_blocks
 Autoscale a SageMaker LLM endpoint when token counts vary?,Target tracking on a custom tokens-per-instance metric.,AIP-C01 App_building_blocks
-SageMaker Clarify vs Model Monitor?,"Clarify: bias and explainability. Model Monitor: drift in data, model quality, bias and attribution.",AIP-C01 App_building_blocks
-Human review of low-confidence predictions?,Amazon A2I.,AIP-C01 App_building_blocks
+SageMaker Clarify vs Model Monitor?,"Clarify: bias and explainability. Model Monitor: drift in data, model quality, bias and attribution. Both closed to new customers since July 30, 2026.",AIP-C01 App_building_blocks
+Human review of low-confidence predictions?,"Amazon A2I (closed to new customers since July 30, 2026).",AIP-C01 App_building_blocks
 Private access to Bedrock from a VPC?,A <code>bedrock-runtime</code> interface VPC endpoint (PrivateLink) with an endpoint policy.,AIP-C01 Security_and_governance
 Which services have gateway endpoints?,Only S3 and DynamoDB (free).,AIP-C01 Security_and_governance
 Service that finds PII in S3?,Amazon Macie.,AIP-C01 Security_and_governance

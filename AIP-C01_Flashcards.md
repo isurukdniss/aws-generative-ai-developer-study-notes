@@ -846,13 +846,13 @@ Target tracking on a custom tokens-per-instance metric.
 
 <details><summary><b>SageMaker Clarify vs Model Monitor?</b></summary>
 
-Clarify: bias and explainability. Model Monitor: drift in data, model quality, bias and attribution.
+Clarify: bias and explainability. Model Monitor: drift in data, model quality, bias and attribution. Both closed to new customers since July 30, 2026.
 
 </details>
 
 <details><summary><b>Human review of low-confidence predictions?</b></summary>
 
-Amazon A2I.
+Amazon A2I (closed to new customers since July 30, 2026).
 
 </details>
 
