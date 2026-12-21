@@ -30,6 +30,8 @@ A one-sitting revision sheet for the **AWS Certified Generative AI Developer –
 - **Chunking:** default ~300 tokens · fixed-size · none (FAQs; loses page citations) · **hierarchical** (child search, parent context) · **semantic** (FM cost) · **custom Lambda** (`NONE` + `POST_CHUNKING`).
 - **Metadata:** `file.ext.metadata.json` sidecar (<10 KB). `includeForEmbedding` only for fields that should affect similarity. S3 tags aren't used.
 - **Exact codes ranked low:** `overrideSearchType=HYBRID` + **reranking** (Amazon Rerank 1.0, Cohere Rerank 3.5). Retrieve 20–50, keep 5–8.
+- **Query handling:** expansion (synonyms, HyDE) · rewriting follow-ups into standalone queries · **decomposition** (KB setting or Lambda) · Step Functions transformation pipeline (classify → rewrite → route → rerank).
+- **Exact figures:** text-to-SQL (`GenerateQuery` or an agent SQL tool), not model recall.
 - **Embeddings:** Titan V2 = **1024** (default) / 512 / 256, float or binary. Binary vectors → **OpenSearch only**. Multimodal: Titan Multimodal, Cohere v3, Nova Multimodal.
 - **RAG evaluation:** retrieve-only (ContextRelevance, ContextCoverage, single turn) or retrieve-and-generate (correctness, faithfulness, citations; up to 5 turns). Bring your own responses for external RAG.
 
@@ -83,6 +85,7 @@ A one-sitting revision sheet for the **AWS Certified Generative AI Developer –
 - **Bedrock Agents (classic):** action groups (**OpenAPI 3.0.0** or function details, `x-requireConfirmation`), KBs, memory (1–365 days), aliases, `InvokeAgent` with `enableTrace`, supervisor multi-agent.
 - **MCP:** JSON-RPC 2.0 over stdio or streamable HTTP; host / client / server; one server shared by many apps.
 - **Frameworks:** Strands (tool loop; Python, TS, Rust) · Agent Squad (intent routing) · LangGraph (graphs) · CrewAI (roles).
+- **Safeguards:** max iterations, token/cost budget, wall-clock timeout · per-tool least-privilege roles · AgentCore Policy · human approval before irreversible actions · circuit breakers.
 
 ## 9. Cost, performance and capacity
 - **Caching:** **prompt caching** (static prefix first; `cachePoint`; 5-min TTL, 1 h on recent Claude; never returns another request's answer) · **semantic caching** (Valkey/MemoryDB, similarity threshold) · **CloudFront** edge caching.
@@ -94,6 +97,10 @@ A one-sitting revision sheet for the **AWS Certified Generative AI Developer –
 - **Intelligent Prompt Routing:** same family (Nova, Llama) + fallback model; English only.
 - **Throttling with small outputs:** lower `maxTokens` first. **`CountTokens`** is free → per-tenant token budgets.
 - **Choose the smallest, safest, cheapest model that meets requirements.** Compare with Bedrock Evaluations.
+- **Coordination:** **cascading** (cheap model first, escalate) · tiered routing · **ensembles** (vote/judge; accuracy at higher cost).
+- **Exact-match cache:** hash prompt + model + parameters (`temperature = 0`, TTL) · **pre-compute** predictable answers.
+- **Resilience:** circuit breaker (Step Functions + DynamoDB: closed / open / half-open) · degrade: cross-Region profile → smaller model → cached → retrieval-only → friendly error · SageMaker: two Regions + Route 53 failover + S3 CRR.
+- **LLM hosting:** bound by GPU memory (weights + KV cache); LMI containers, quantization, warm capacity, scale on concurrency/tokens; inference components scale to zero.
 
 ## 10. Monitoring and evaluation
 - **CloudWatch `AWS/Bedrock`:** Invocations, InvocationLatency, **TimeToFirstToken** (streaming), token counts, throttles, errors. Alarm on all errors → query **without `ModelId`**.
@@ -103,6 +110,8 @@ A one-sitting revision sheet for the **AWS Certified Generative AI Developer –
 - **Metrics:** ROUGE (recall, summaries) · BLEU (precision, translation) · BERTScore (semantic).
 - **Bedrock evaluations:** automatic (accuracy, robustness, toxicity) · **LLM-as-a-judge** (generator + judge, explanations) · **human** (private team, up to 2 sources) · RAG. **BOLD + `Builtin.Stereotyping`** for fairness. Bring your own responses for non-Bedrock models.
 - **Pre-release checks:** CloudWatch Synthetics canaries + RAG evaluation; canary rollouts.
+- **QA:** golden datasets · output diffing (consistency) · prompt regression tests in CI → CloudWatch custom metrics · automated quality gates.
+- **Troubleshooting:** context overflow → CountTokens, trim history, fewer chunks · `stopReason=max_tokens` → raise `maxTokens` · off-topic retrieval → same embedding model, re-embed, hybrid + rerank · format breaks → JSON Schema + validation.
 
 ## 11. App building blocks
 - **API Gateway:** REST (usage plans, API keys, validators, WAF, streaming) vs HTTP (cheap, JWT) vs WebSocket (2 h max, 10 min idle). **29 s** integration timeout. Account default 10,000 RPS / 5,000 burst.
@@ -119,6 +128,9 @@ A one-sitting revision sheet for the **AWS Certified Generative AI Developer –
 - **Responsible AI:** fairness, explainability, privacy & security, safety, controllability, veracity & robustness, governance, transparency.
 - **GenAI Security Scoping Matrix:** 1 consumer app → 2 enterprise app → 3 pre-trained model → 4 fine-tuned → 5 self-trained.
 - Prompt injection prevention is the **customer's** responsibility.
+- **GenAI gateway:** API Gateway + Lambda in front of all models (auth, routing, Guardrails, per-team token quotas, logging). **Model RBAC:** IAM on model/inference-profile ARNs, ABAC tags, SCPs.
+- **Lineage:** Glue Data Catalog + source metadata per chunk + CloudTrail · programmatic Model Cards · **Encryption SDK** (client-side) · **Service Catalog** (approved stacks).
+- **Out of scope:** Budgets, CUR, Savings Plans, Greengrass, Redshift, Direct Connect, Transit Gateway, VPN, AWS Batch, Trusted Advisor.
 
 ## 13. "If you see X, think Y"
 | Cue | Answer |
@@ -138,6 +150,11 @@ A one-sitting revision sheet for the **AWS Certified Generative AI Developer –
 | Agent's own OAuth to third parties | AgentCore Identity |
 | Who called Bedrock / what was said | CloudTrail / invocation logs |
 | Bias, explainability / drift | Clarify / Model Monitor (closed to new customers July 30, 2026) |
+| Primary model down, keep answering | Circuit breaker + graceful degradation |
+| Cheap model first, escalate if unsure | Model cascading |
+| Exact numbers in answers | Text-to-SQL |
+| Block deploy on quality drop | Golden dataset + quality gate |
+| One controlled entry point to all models | GenAI gateway |
 | Low-confidence output to humans | A2I (closed to new customers July 30, 2026) |
 | Employee assistant over company data | Q Business (classic) / AWS Quick |
 | Long inference beyond 29 s | Streaming, or ALB + ECS |

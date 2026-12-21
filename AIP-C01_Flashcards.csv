@@ -17,6 +17,8 @@ What is LoRA?,A PEFT method that trains small low-rank matrices while the base m
 Two ways to serve a custom model in Bedrock?,"Provisioned Throughput, or an on-demand custom model deployment (Nova and Llama 3.3 70B based models).",AIP-C01 Customization
 How do you serve a model trained in SageMaker serverlessly on Bedrock?,Bedrock Custom Model Import.,AIP-C01 Customization
 How do you protect sensitive fine-tuning data in transit?,Run the job in a VPC with PrivateLink.,AIP-C01 Customization
+Bedrock model lifecycle states and the usual Legacy notice?,Active → Legacy → End-of-Life. Legacy usually lasts 6 months (some models 45 days); find callers with the <code>LegacyModelInvocations</code> metric.,AIP-C01 Customization
+Automate deploying a fine-tuned model once it's approved?,"SageMaker Model Registry approval status change → EventBridge → SageMaker Pipelines or CodePipeline deploys it, with deployment guardrails and auto-rollback.",AIP-C01 Customization
 Managed KB vs customer-managed KB?,"Managed: AWS runs storage, indexing and retrieval, with connectors and document-level ACLs. Customer-managed: you pick and run the vector store and control parsing and chunking.",AIP-C01 RAG_and_Knowledge_Bases
 Retrieve vs RetrieveAndGenerate?,"Retrieve returns chunks only (debugging, custom generation). RetrieveAndGenerate runs managed RAG with citations.",AIP-C01 RAG_and_Knowledge_Bases
 Which API turns natural language into SQL for a structured KB?,<code>GenerateQuery</code> (Redshift structured data store).,AIP-C01 RAG_and_Knowledge_Bases
@@ -36,6 +38,10 @@ Where can binary embeddings be stored for a KB?,Only OpenSearch (Serverless or m
 Retrieve-only RAG evaluation metrics?,Context relevance and context coverage (coverage needs reference responses). Single turn only.,AIP-C01 RAG_and_Knowledge_Bases
 Retrieve-and-generate evaluation: max turns and key metrics?,"Up to 5 turns. Correctness, completeness, faithfulness, citation precision and coverage.",AIP-C01 RAG_and_Knowledge_Bases
 How do you evaluate an external (non-Bedrock) RAG system?,Bring your own inference responses in the dataset. Bedrock skips the invoke step.,AIP-C01 RAG_and_Knowledge_Bases
+What is query expansion?,"Adding synonyms, related terms or a hypothetical answer (HyDE) to the query with a small model before retrieval, to raise recall.",AIP-C01 RAG_and_Knowledge_Bases
+Multi-part questions retrieve poorly. Fix?,Query decomposition: the KB <code>RetrieveAndGenerate</code> query decomposition setting (or a Lambda) splits the question into sub-queries and combines the results.,AIP-C01 RAG_and_Knowledge_Bases
+"Answers must contain exact figures (balances, counts). Pattern?","Text-to-SQL: the model generates SQL (KB structured data store / <code>GenerateQuery</code>, or an agent tool on Athena/Aurora) and the app returns real query results. Read-only role, allowed tables, row limit.",AIP-C01 RAG_and_Knowledge_Bases
+Metadata to add for freshness and source attribution?,"Timestamps (last updated, effective date), author and source URI, and domain tags such as <code>tenant_id</code>, in the <code>.metadata.json</code> sidecar files.",AIP-C01 RAG_and_Knowledge_Bases
 Name the six guardrail policy types.,"Content filters, denied topics, word filters, sensitive information filters, contextual grounding checks, Automated Reasoning checks.",AIP-C01 Guardrails
 Content filter categories?,"Hate, Insults, Sexual, Violence, Misconduct, Prompt Attack.",AIP-C01 Guardrails
 Filter strength Medium blocks which confidence levels?,Medium and High (strength = the lowest confidence that's blocked).,AIP-C01 Guardrails
@@ -89,6 +95,8 @@ How do you produce an audit trail of an agent's steps?,"<code>InvokeAgent</code>
 How long can Bedrock Agents keep session summaries?,1–365 days (default 30).,AIP-C01 Agents
 MCP transport and message format?,JSON-RPC 2.0 over stdio (local) or streamable HTTP (remote).,AIP-C01 Agents
 Strands vs Agent Squad?,Strands: a single agent's tool loop. Agent Squad: intent classification and routing to agents.,AIP-C01 Agents
+Three stopping conditions for an agent loop?,"A maximum number of iterations, a token/cost budget per task, and a wall-clock timeout; plus stop as soon as a goal check passes.",AIP-C01 Agents
+Limit what an agent's tools can do?,"A least-privilege IAM role per tool, permissions boundaries, AgentCore Policy (Cedar), Guardrails on tool input/output, and human approval (<code>.waitForTaskToken</code>) before irreversible actions.",AIP-C01 Agents
 Prompt caching: where does dynamic content go?,"At the end, after the static cached prefix.",AIP-C01 Cost_and_performance
 Prompt cache TTL?,"5 minutes for most models, reset on each hit; recent Claude models also offer 1 hour.",AIP-C01 Cost_and_performance
 Converse field for a prompt cache checkpoint?,"A <code>cachePoint</code> block in <code>system</code>, <code>tools</code> or <code>messages</code>.",AIP-C01 Cost_and_performance
@@ -104,6 +112,12 @@ How do you turn on latency-optimized inference?,"<code>performanceConfig = {late
 What does Intelligent Prompt Routing do?,"Routes between models in one family (Nova, Llama) by predicted quality difference, with a fallback model.",AIP-C01 Cost_and_performance
 Token throttling with small outputs. First fix?,Lower <code>maxTokens</code> (quotas reserve against it) and prune context.,AIP-C01 Cost_and_performance
 Is CountTokens free?,"Yes, and the count matches what you'd be billed.",AIP-C01 Cost_and_performance
+What is model cascading?,"A cheap model answers first; escalate to a larger model only when confidence is low, a validator fails, or the query is complex.",AIP-C01 Cost_and_performance
+Ensemble vs cascading?,"Ensemble: several models answer and you combine them (vote or judge) for accuracy, at higher cost. Cascading: escalate only when needed, to save cost.",AIP-C01 Cost_and_performance
+Exact-match (deterministic) caching: key and condition?,Hash the normalized prompt + model ID + parameters and look it up in DynamoDB/ElastiCache. Only safe with repeatable output (<code>temperature = 0</code>) and a TTL.,AIP-C01 Cost_and_performance
+Circuit breaker for a model in Step Functions?,Health state in DynamoDB; a Choice state skips to the fallback when the circuit is open; repeated Catch hits open it; after a cool-down it goes half-open to test.,AIP-C01 Cost_and_performance
+Graceful degradation order when the primary model fails?,Cross-Region inference profile → smaller model or another provider → cached answer → retrieval-only answer → friendly error. Switch with an AppConfig flag.,AIP-C01 Cost_and_performance
+Why scale LLM endpoints on concurrency or tokens instead of CPU?,"LLMs are bound by GPU memory (weights + KV cache) and token throughput, so CPU doesn't reflect load. Keep warm capacity: large models take minutes to load.",AIP-C01 Cost_and_performance
 CloudWatch metric for first-token latency?,<code>TimeToFirstToken</code> (streaming APIs only).,AIP-C01 Monitoring_and_evaluation
 "How do you alarm on all Bedrock errors, including ones before a model was identified?",Query the metrics without the <code>ModelId</code> dimension.,AIP-C01 Monitoring_and_evaluation
 Where do invocation log bodies over 100 KB go?,Only to S3.,AIP-C01 Monitoring_and_evaluation
@@ -117,6 +131,10 @@ How do you check fairness without human workers?,The BOLD dataset with <code>Bui
 Who called Bedrock vs what was said?,CloudTrail vs model invocation logs.,AIP-C01 Monitoring_and_evaluation
 Managed detection of anomalous model use?,GuardDuty AI Protection.,AIP-C01 Monitoring_and_evaluation
 What's replacing the X-Ray SDK?,OpenTelemetry (ADOT). The X-Ray SDK/daemon has been in maintenance mode since Feb 2026.,AIP-C01 Monitoring_and_evaluation
+What is a golden dataset for?,"Curated prompts with approved answers, re-run on every prompt or model change to catch hallucinations and regressions.",AIP-C01 Monitoring_and_evaluation
+Response stops mid-sentence and <code>stopReason</code> is <code>max_tokens</code>. Fix?,"Truncation: raise <code>maxTokens</code>, ask for shorter output, or continue in a follow-up call.",AIP-C01 Monitoring_and_evaluation
+What is an automated quality gate?,"A CI/CD step that blocks deployment when evaluation scores, hallucination rate or latency miss thresholds.",AIP-C01 Monitoring_and_evaluation
+Check production user flows continuously with scripted conversations?,CloudWatch Synthetics canaries.,AIP-C01 Monitoring_and_evaluation
 Switch models without a redeploy?,AWS AppConfig.,AIP-C01 App_building_blocks
 API Gateway REST integration timeout?,29 seconds (HTTP APIs: 30 s).,AIP-C01 App_building_blocks
 REST API vs HTTP API?,"REST: usage plans, API keys, validators, WAF, caching. HTTP: simpler and cheaper, JWT auth.",AIP-C01 App_building_blocks
@@ -142,3 +160,7 @@ GenAI Security Scoping Matrix scopes 1–5?,"Consumer app, enterprise app, pre-t
 Who is responsible for preventing prompt injection?,The customer (shared responsibility model).,AIP-C01 Security_and_governance
 Eight responsible AI dimensions?,"Fairness, explainability, privacy & security, safety, controllability, veracity & robustness, governance, transparency.",AIP-C01 Security_and_governance
 Give a workforce access only to approved models across accounts?,IAM Identity Center permission sets listing the approved model ARNs.,AIP-C01 Security_and_governance
+What is a GenAI gateway?,"A central layer (API Gateway + Lambda) in front of all models: auth, routing, Guardrails, token counting and quotas per team, logging. Teams never call models directly.",AIP-C01 Security_and_governance
+"Track which data sources fed a GenAI app, for compliance?","Register them in the Glue Data Catalog (lineage), store source metadata with each chunk for citations, and audit changes with CloudTrail.",AIP-C01 Security_and_governance
+Encrypt prompts or documents client-side before storing them?,AWS Encryption SDK (envelope encryption with KMS keys).,AIP-C01 Security_and_governance
+Let teams self-serve only approved GenAI stacks?,AWS Service Catalog products (pre-approved CloudFormation templates).,AIP-C01 Security_and_governance

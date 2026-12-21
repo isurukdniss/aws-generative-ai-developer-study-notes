@@ -238,6 +238,18 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
   - Put a `fileName.extension.metadata.json` sidecar file next to each source document in S3 (for example `leave-policy.pdf.metadata.json`), using the format `{"metadataAttributes": {"department": "finance", "country": "India"}}`.
   - At query time, filter on these attributes, for example to return only India and Finance policy documents.
   - Searching fewer chunks means **lower query cost and better accuracy**. Also used for multi-tenant isolation.
+- **Metadata frameworks** (what to put in the metadata files): **timestamps** (last updated, effective date) to filter out stale documents or prefer recent ones; **authorship and source URI** for citations and source attribution; **domain tags** (product line, region, confidentiality, `tenant_id`) for precise filtering and isolation. S3 object tags and user-defined object metadata help lifecycle and governance, but KB filtering reads the `.metadata.json` sidecar files. **Implicit filtering** lets the model derive filters from the query.
+
+### Query handling: expansion, decomposition and transformation
+| Technique | What it does | AWS |
+|---|---|---|
+| **Query expansion** | Adds synonyms, related terms or a hypothetical answer (**HyDE**) to raise recall | A small Bedrock model rewrites the query before retrieval |
+| **Query rewriting** | Turns a follow-up ("what about its price?") into a standalone query using chat history | Bedrock model in Lambda or Flows |
+| **Query decomposition** | Splits a multi-part question into sub-queries, retrieves for each, then combines | KB `RetrieveAndGenerate` **query decomposition** setting (agentic retrieval in Managed KBs), or a Lambda |
+| **Query transformation pipeline** | Classify → rewrite → route to the right KB or index → rerank | **Step Functions** (Choice for routing, Parallel for multi-index retrieval) |
+
+- **Batch embedding generation:** for large backfills, use Bedrock **batch inference** with an embedding model, or SQS → Lambda calling `InvokeModel` in batches (respect TPM quotas with backoff). KB ingestion does this for you.
+- **Deterministic answers (text-to-SQL):** for values that must be exact (balances, counts, prices), have the model **generate SQL** and return real query results instead of letting it recall numbers. Use the KB structured data store / `GenerateQuery`, or an agent tool that runs SQL on Athena or Aurora. Run it with a read-only role, an allow-list of tables and a row limit.
 
 ---
 
@@ -524,7 +536,9 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 
 ### Keeping vector stores fresh
 - Source change (S3 event, webhook, polling) → **EventBridge** → Lambda → Bedrock embeddings → vector store.
-- **Index maintenance** (drift, fragmentation): an EventBridge schedule → **AWS Batch** job that creates new embeddings and a new index, validates it, then swaps it in.
+- **Index maintenance** (drift, fragmentation): an EventBridge schedule → a Step Functions workflow (Lambda, or ECS/Fargate tasks for long jobs) that creates new embeddings and a new index, validates it, then swaps an **index alias** to it. (The course uses AWS Batch here, but Batch is **out of scope** for the exam.)
+- **Change detection options:** S3 Event Notifications/EventBridge for documents; **DynamoDB Streams** → Lambda for records; webhooks from SaaS systems; scheduled syncs for sources without events. KB `StartIngestionJob` is **incremental** (only new, changed or deleted files).
+- **Vector store operations:** monitor search latency, CPU/JVM memory pressure and shard health (OpenSearch CloudWatch metrics; OCU usage for Serverless); validate that every chunk has a non-empty embedding of the right dimension; re-embed everything when you change the embedding model.
 
 ### S3 essentials
 - Storage classes: Standard, Standard-IA, One Zone-IA, Glacier Instant, Glacier Flexible (expedited 1–5 min, standard 3–5 h, bulk 5–12 h), Deep Archive (12–48 h), Intelligent-Tiering. Durability is 11 nines.
@@ -660,6 +674,12 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - Human augmentation (AI drafts, humans refine). **Escalate** low-confidence or high-risk cases to humans.
 - **Feedback loop:** API Gateway → Lambda → **DynamoDB** (indexed for later analysis, to compare models or variants). Amazon **A2I** handles human review (A2I is closed to new customers since July 30, 2026).
 
+### Safeguarded agent workflows
+- **Stopping conditions:** cap **iterations** (a loop counter in Step Functions state, or the framework's max-cycles setting), **tokens or cost per task**, and **wall-clock time**; stop as soon as a goal check passes.
+- **Timeouts:** `TimeoutSeconds` on Task states, `HeartbeatSeconds` on callbacks, the Lambda function timeout, and SDK read timeouts sized for long generations.
+- **Resource boundaries:** a least-privilege **IAM role** per tool, **permissions boundaries**, **AgentCore Policy** (Cedar) to authorize tool calls, and Guardrails on tool inputs and outputs.
+- **Circuit breakers** on failing tools and models (see section 8), and **human approval** (`.waitForTaskToken`) before irreversible actions such as payments or deletions.
+
 ---
 
 ## 7. Amazon Q Business & Amazon Quick
@@ -714,6 +734,13 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - **Bedrock Intelligent Prompt Routing** routes requests to different models by complexity. You can also route with Flows, Lambda, Agent Squad or Strands.
 - Measure price against performance with **Bedrock Evaluations** (compare models) plus token counts.
 
+| Coordination pattern | How | Why |
+|---|---|---|
+| **Cascading** | A small, cheap model answers first; escalate to a larger model only when confidence is low, a validator fails, or the query is classified as complex | Cost: most traffic is routine |
+| **Tiered routing** | Classify complexity up front (rules or a tiny model), then pick the tier | Predictable cost and latency |
+| **Ensemble** | Several models answer; combine by vote, a judge model, or merging | Accuracy and robustness on critical tasks, at higher cost |
+| **Specialist models** | Route each step to the best model type (embeddings, vision, code, summarizer) | Best capability per step |
+
 ### Foundation model selection: 10 factors
 1. **Modality:** text, image, multimodal or embedding.
 2. **Task complexity:** summarization vs reasoning. Use an **SLM (<8B parameters)** for simple work and an LLM for complex reasoning.
@@ -740,6 +767,8 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 | **Semantic caching** | Cache **embeddings** of prompts and responses in an in-memory vector store (**ElastiCache for Valkey**, **MemoryDB**). Return the cached answer if similarity > threshold. | Tune the threshold carefully; make sure the overhead is worth it. |
 | **Prompt caching** (built into Bedrock) | Cache a **static prefix** (system prompt, instructions, few-shot examples, documents). **Implicit** (automatic, best effort) or **explicit** (cache checkpoints). **Put dynamic content at the end.** | Cached reads are discounted and don't count toward TPM; writes may cost more. Monitored in CloudWatch. Available in Prompt Management. On-demand only (not batch). Works with cross-Region inference, though it can cause more cache writes. |
 | **Edge caching** | **CloudFront** caches GET requests with a deterministic request fingerprint (hash). | Aggressive TTLs. Also cache the non-LLM parts of the app. |
+| **Exact-match caching** (deterministic request hashing / result fingerprinting) | Hash the normalized request (prompt + model ID + parameters) and look it up in **DynamoDB or ElastiCache** before calling the model. | Only safe for repeatable output (`temperature = 0`); set a TTL so answers don't go stale. |
+| **Pre-computation** | Generate answers for predictable queries ahead of time (batch inference) and serve them from the cache. | FAQs, daily summaries, product descriptions. |
 
 ### Responsiveness and latency
 - Parallel requests (multi-agent, Step Functions), precompute predictable queries, **response streaming** (`ConverseStream`).
@@ -752,12 +781,17 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 ### SageMaker FM performance
 - Large models (course: up to **500 GB**): the docs say to raise `VolumeSizeInGB` above the model size when it's **>30 GB** on an instance without local disk, raise `ModelDataDownloadTimeoutInSeconds` when it's **>40 GB**, and raise `ContainerStartupHealthCheckTimeoutInSeconds` on health-check timeouts. Model parallelism with Triton, FasterTransformer or DeepSpeed.
 - Large models → `ml.p4d.24xlarge` (GPU). Small models such as NER → `ml.c5.9xlarge` (CPU). UltraServers (Trn2, P6e-GB200) for interconnected accelerators.
+- **Why LLM deployment differs from classic ML:** LLMs are limited by **GPU memory** (weights plus the **KV cache**, which grows with context length and concurrency) and **token throughput**, not CPU. Use **LMI containers** (vLLM, TensorRT-LLM) with tensor parallelism and continuous (rolling) batching, and **quantization** to fit smaller GPUs.
+- **Model loading strategies:** large models take minutes to download and load, so keep **warm capacity** for spiky traffic, store uncompressed or pre-sharded artifacts in S3 for faster loading, raise the download and health-check timeouts above, and **scale on concurrent requests or tokens per instance**, not CPU.
+- **Inference components** put several models or **LoRA adapters** on one endpoint, each with its own scaling policy, and can **scale to zero** when idle.
 
 ### Resilience
 - **Exponential backoff:** start at **100 ms**, factor **2**, **3–5 retries**, **±100 ms jitter**.
 - **Connection pooling:** **10–20 connections per instance**, connection TTL **60–300 s**.
 - *(These backoff and pooling numbers are the course's rules of thumb, not AWS documented values. The AWS SDKs have built-in retry modes: standard and adaptive.)*
-- **Circuit breaker** (Step Functions + Lambda + DynamoDB): stop calling a failing model and fall back to another model or a degraded mode.
+- **Circuit breaker** (Step Functions + Lambda + DynamoDB): keep each model's health in DynamoDB. A Choice state checks it before invoking: if the circuit is **open** (too many recent failures), skip straight to the fallback. Repeated `Catch` hits increment a failure counter and open the circuit; after a cool-down (Wait state or scheduled rule) it goes **half-open** and lets a test request through.
+- **Graceful degradation ladder** (best → worst): primary model → **cross-Region inference profile** → smaller model or another provider → **cached answer** → retrieval-only answer (show the KB passages without generation) → a friendly "try again later". Flip the primary off instantly with an **AppConfig** feature flag.
+- **Cross-Region deployment** (for SageMaker and other self-hosted models, where cross-Region inference doesn't apply): endpoints in two Regions behind **Route 53 failover** with health checks; replicate model artifacts and KB source documents with **S3 Cross-Region Replication**.
 
 ### Bedrock cross-region inference ⭐
 - Spreads load across Regions during outages, quota limits or peaks. Uses **inference profiles**:
@@ -817,6 +851,16 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - **Model Monitor:** scheduled jobs that alert via CloudWatch on **data quality drift, model quality drift, bias drift and feature attribution drift** (NDCG) against a baseline. *Closed to new customers since July 30, 2026.* AWS's suggested replacement: the open-source **SageMaker AI monitoring solutions** (aws-samples; SageMaker MLflow, Evidently AI, Athena, Lambda, EventBridge) + **QuickSight** dashboards + **CloudWatch**.
 - **Clarify:** bias detection (pre-training metrics: Class Imbalance, DPL, KL/JS divergence, Lp, TVD, KS, CDD) plus explainability (feature importance). *Closed to new customers since July 30, 2026.* AWS's suggested replacement: compute the same bias metrics yourself (pandas/scikit-learn), the open-source **SHAP** library, **SageMaker MLflow**, CloudWatch, QuickSight and **Bedrock Evaluations** (for FM evaluation).
 - **Model Registry:** model catalog, versions, **approval status**, CI/CD deployment.
+- **FM customization lifecycle:**
+
+| Stage | AWS approach |
+|---|---|
+| Adapt | **LoRA / adapters** (parameter-efficient fine-tuning): train small adapter weights instead of the whole model; many adapters can share one base model (inference components) |
+| Version | **Model Registry** model package groups and versions, with approval status `PendingManualApproval` → `Approved` / `Rejected` |
+| Deploy automatically | Approval change → **EventBridge** → **SageMaker Pipelines / CodePipeline** deploys the approved version |
+| Release safely | Deployment guardrails (canary or linear, auto-rollback on CloudWatch alarms) and shadow tests |
+| Roll back | Redeploy the previous approved version, or let auto-rollback fire |
+| Retire and replace | Bedrock models move **Active → Legacy → End-of-Life**; the Legacy notice period is usually **6 months** (some models **45 days**), and the model card shows an "EOL no sooner than" date. Find callers with the `LegacyModelInvocations` metric, evaluate the replacement first, and keep model IDs in config (AppConfig or Parameter Store), never hard-coded |
 - **ML Lineage Tracking:** entities (trial component, trial, experiment, context, action, artifact, association). `QueryLineage` API. **Cross-account lineage**: share your account's **default lineage group** through **AWS RAM** (all entities or none); the other account accepts the share. (`AddAssociation` links entities; it isn't the sharing mechanism.)
 - **SageMaker Unified Studio:** one interface for data, analytics and AI (Bedrock, Q, QuickSight, notebooks), organized into domains and projects.
 - **SageMaker Pipelines:** DAG-based ML workflows. **Managed MLflow** in SageMaker handles tracking, tracing and evaluation.
@@ -920,9 +964,35 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - **Synthetic user workflows** (unit tests aren't enough for non-deterministic GenAI): CloudWatch Synthetics canaries, Step Functions, EventBridge, Lambda. Store results in S3, query with Athena, view in QuickSight.
 - AI-specific checks: **hallucination rate, semantic drift, faithfulness, compliance**. Check that response variability stays within an accepted range.
 
+### GenAI QA techniques
+| Technique | What it catches |
+|---|---|
+| **Golden dataset** | Curated prompts with approved answers, re-run on every prompt or model change to catch hallucinations and regressions |
+| **Output diffing** | Compares responses across versions or repeated runs (semantic similarity) to measure **consistency** and spot drift |
+| **Reasoning path tracing** | Agent traces and spans show which step or tool produced the wrong logic |
+| **Prompt regression tests in CI/CD** | Evaluation jobs or Lambda checks in CodePipeline; publish scores as **CloudWatch custom metrics** and alarm on drops |
+| **Automated quality gates** | Block a deployment when evaluation scores, hallucination rate or latency miss thresholds |
+| **Edge-case testing** | Step Functions runs a suite of adversarial and boundary prompts and checks the outputs with Lambda |
+| **Semantic drift checks** | Track the embedding distance of inputs and outputs over time and alarm on a shift |
+
+- **Reporting to stakeholders:** evaluation results in S3 → Athena → **Quick Sight** dashboards (model comparisons, trends), or **Managed Grafana** / CloudWatch dashboards for operational metrics; schedule automated reports.
+
+### Troubleshooting playbook
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `ValidationException` about input length, or answers ignore part of a document | **Context window overflow** | Count tokens first (`CountTokens`), summarize old turns, retrieve fewer or smaller chunks, or use a longer-context model |
+| Response stops mid-sentence; `stopReason` is `max_tokens` | **Truncation** | Raise `maxTokens`, ask for shorter output, or continue in a follow-up call |
+| Relevant passages split or missing | Chunking | Semantic or hierarchical chunking, add overlap, tune chunk size per document type (**dynamic chunking**) |
+| Retrieval returns off-topic chunks | **Embedding quality** or mismatch | Same embedding model for documents and queries, a domain-appropriate model, correct dimensions, re-embed after changing models, add hybrid search and a reranker |
+| Quality fell after a prompt change | Prompt regression | **Compare versions** in Prompt Management, re-run the golden dataset, roll back to the previous version |
+| Output breaks downstream parsing | Format drift | JSON Schema structured output, **schema validation** in Lambda, retry with the validation error |
+| Answers get worse over weeks | Data or usage drift | Sync the KB, monitor semantic drift and evaluation scores |
+| Throttling errors | TPM/RPM quota | Backoff with jitter, cross-Region inference, quota increase, watch `EstimatedTPMQuotaUsage` |
+
 ### Responsible AI
 - Dimensions: Fairness, Explainability, Privacy & Security, Safety, Controllability, Veracity & Robustness, Governance, Transparency.
 - Tools: Bedrock evaluations and Guardrails, **SageMaker Clarify** (bias and explainability), Model Monitor, **A2I** (human review), **SageMaker ML Governance** (Role Manager, **Model Cards**, Model Dashboard). Clarify, Model Monitor, A2I and Role Manager are closed to new customers since July 30, 2026 (see [section 9](#9-managing-models-with-sagemaker-ai)).
+- **Data lineage and source attribution:** register every RAG and fine-tuning data source in the **Glue Data Catalog** (crawlers and jobs record where data came from and how it was transformed; lineage is also visible in SageMaker Unified Studio). Store source metadata (URI, version, owner, date) with each chunk so answers can **cite sources**. Generate **model cards programmatically** (SageMaker Model Cards API) in the pipeline. **CloudTrail** records who changed what; invocation logs and CloudWatch Logs are the decision logs.
 
 ### Responsible AI: 8 dimensions and AWS tools
 
@@ -982,6 +1052,14 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - **VPC:** subnets, IGW, NAT, NACLs (stateless, allow and deny rules), security groups (stateful, allow only), Flow Logs, peering (not transitive), **VPC endpoints** (gateway endpoints for S3 and DynamoDB; interface endpoints for most services), Site-to-Site VPN, Direct Connect.
 - **PrivateLink:** private access to services (Bedrock, SageMaker, Comprehend Medical) without IGW, NAT or peering. Needs an NLB on the provider side and an ENI on the consumer side. **Use it for sensitive fine-tuning and training data.**
 
+### Secure access to FMs and GenAI gateways
+- **Identity federation:** workforce users sign in through **IAM Identity Center** (SAML/OIDC from Okta, Entra ID and others); customer-facing apps use **Cognito**. **Trusted identity propagation** carries the user's identity through to data services. **AgentCore Identity** handles agent inbound and outbound auth.
+- **Role-based access to models:** IAM policies that allow `bedrock:InvokeModel` only on approved **model or inference profile ARNs**; tag-based (ABAC) conditions per team; **SCPs** to block unapproved models across the organization.
+- **GenAI gateway** (a centralized abstraction layer): **API Gateway** (WAF, authorizers, usage plans) → **Lambda** that routes to models, applies Guardrails, logs, counts tokens per team and enforces quotas → Bedrock or SageMaker. One place for **auth, routing, cost tracking, rate limits, safety and observability**; teams never call models directly.
+- **CI/CD for GenAI:** **CodePipeline** → **CodeBuild** runs unit tests, prompt regression and evaluation jobs and security scans (Inspector for container images) → deploy with CloudFormation or CDK → canary release with automatic rollback on alarms.
+- **AWS Encryption SDK:** **client-side** envelope encryption (with KMS keys) of prompts, documents or embeddings before they are stored.
+- **AWS Service Catalog:** publish pre-approved, compliant GenAI stacks (CloudFormation products) that teams can launch themselves.
+
 ### More security and compliance details
 - **Macie:** finds PII and sensitive data **only in S3**. Sends findings to EventBridge and Security Hub for remediation.
 - **PrivateLink:** private connectivity between VPCs, AWS services and on-premises networks (via Direct Connect) **without crossing the public internet**, which reduces exposure to DDoS and brute-force attacks.
@@ -1023,12 +1101,17 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - **Compute and containers:** EC2, **ECS** (EC2 or Fargate launch types; task roles), **EKS**, **Fargate**, **ECR**.
 - **Customer engagement:** **Lex** (chatbots: intents and slots), **Connect** (contact center).
 - **Databases:** **DocumentDB** (MongoDB-compatible), **ElastiCache** (Redis, Memcached, and **Valkey with vector search** for semantic caching), **MemoryDB** (durable in-memory store; Valkey/Redis vector search with FLAT or HNSW), **Neptune** (graph; **Neptune Analytics** offers `vectors.topKByEmbedding`).
-- **Developer tools:** CDK (code → CloudFormation), SAM, CloudFormation, CLI/SDK, CodeArtifact.
+- **Developer tools:** CDK (code → CloudFormation), SAM, CloudFormation, CLI/SDK, CodeArtifact, **CodePipeline / CodeBuild / CodeDeploy** (CI/CD), **Amazon Q Developer** (generate, explain and refactor code, write tests, diagnose errors), **Kiro** (AWS's agentic, spec-driven IDE), **X-Ray** (tracing).
+- **More compute:** **App Runner** (run a containerized web app or API, such as a chat front end, without managing servers), **Lambda@Edge** (code at CloudFront edge locations for auth, header rewrites or A/B routing).
+- **Ops and monitoring:** **CloudWatch Synthetics** (scheduled canary scripts that test endpoints and user flows), **AWS Chatbot**, now **Amazon Q Developer in chat applications** (alarms and ops in Slack or Teams).
+- **Integration:** **AppSync** (GraphQL with real-time subscriptions; a Bedrock runtime resolver invokes models directly), **AppFlow** (SaaS data into S3), **DynamoDB Streams** (change data capture → Lambda, e.g. to re-embed changed records).
+- **Amazon Q Business Apps:** lightweight GenAI apps built on Q Business data (Q Business is closed to new customers since July 30, 2026; its successor is AWS Quick).
 - **Machine learning:** **A2I** (human review of low-confidence predictions; closed to new customers since July 30, 2026), **Kendra** (ML enterprise search with **document-level ACLs**; closed to new customers since July 2026, replaced by Bedrock Managed KBs), **Rekognition** (images and video, content moderation with `DetectModerationLabels`, Custom Labels), **Textract** (OCR, forms and tables), Transcribe.
 - **Management:** Auto Scaling, **Cost Anomaly Detection**, **Cost Explorer**, Managed Grafana, **Systems Manager** (Session Manager, Parameter Store).
 - **Migration:** **DataSync** (bulk sync from on-premises), **Transfer Family** (SFTP/FTPS/FTP into S3 or EFS).
 - **Networking:** **CloudFront** (CDN with OAC), ALB, NLB and GWLB, **Global Accelerator** (anycast IPs, TCP/UDP, fast failover), Route 53.
 - **Storage:** EBS (tied to one AZ), EFS (shared NFS across AZs, Linux), S3.
+- **Out of scope for the exam** (so not a correct answer on their own, even though some appear in these notes as context): AWS Budgets, Cost and Usage Report, Savings Plans, AWS IoT Greengrass, Amazon Redshift (the KB structured-data feature can still appear), Direct Connect, Transit Gateway, VPN, AWS Batch, Trusted Advisor, IoT Core, Kinesis Video Streams, Amazon Forecast, DevOps Guru. Full list: the exam guide's out-of-scope services page.
 
 ### More AI services
 - **Rekognition:** image and video analysis. Content moderation, identity verification (face match during onboarding), celebrity and people tagging in media.

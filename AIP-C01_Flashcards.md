@@ -1,22 +1,22 @@
 # AIP-C01 Flashcards
 
-144 flashcards for the **AWS Certified Generative AI Developer – Professional** exam, built from [the study notes](AIP-C01_Study_Notes.md). Try to answer before you expand each card.
+166 flashcards for the **AWS Certified Generative AI Developer – Professional** exam, built from [the study notes](AIP-C01_Study_Notes.md). Try to answer before you expand each card.
 
 To study them with spaced repetition, import [`AIP-C01_Flashcards.csv`](AIP-C01_Flashcards.csv) into Anki (File → Import; fields: Front, Back, Tags; *Allow HTML* on).
 
 ## Topics
 
 - [Bedrock basics](#bedrock-basics) (11)
-- [Customization](#customization) (8)
-- [RAG and Knowledge Bases](#rag-and-knowledge-bases) (19)
+- [Customization](#customization) (10)
+- [RAG and Knowledge Bases](#rag-and-knowledge-bases) (23)
 - [Guardrails](#guardrails) (13)
 - [Prompts, Flows and data](#prompts-flows-and-data) (12)
 - [Vector stores](#vector-stores) (12)
-- [Agents](#agents) (16)
-- [Cost and performance](#cost-and-performance) (15)
-- [Monitoring and evaluation](#monitoring-and-evaluation) (13)
+- [Agents](#agents) (18)
+- [Cost and performance](#cost-and-performance) (21)
+- [Monitoring and evaluation](#monitoring-and-evaluation) (17)
 - [App building blocks](#app-building-blocks) (14)
-- [Security and governance](#security-and-governance) (11)
+- [Security and governance](#security-and-governance) (15)
 
 ---
 
@@ -140,6 +140,18 @@ Run the job in a VPC with PrivateLink.
 
 </details>
 
+<details><summary><b>Bedrock model lifecycle states and the usual Legacy notice?</b></summary>
+
+Active → Legacy → End-of-Life. Legacy usually lasts 6 months (some models 45 days); find callers with the `LegacyModelInvocations` metric.
+
+</details>
+
+<details><summary><b>Automate deploying a fine-tuned model once it's approved?</b></summary>
+
+SageMaker Model Registry approval status change → EventBridge → SageMaker Pipelines or CodePipeline deploys it, with deployment guardrails and auto-rollback.
+
+</details>
+
 ---
 
 ## RAG and Knowledge Bases
@@ -255,6 +267,30 @@ Up to 5 turns. Correctness, completeness, faithfulness, citation precision and c
 <details><summary><b>How do you evaluate an external (non-Bedrock) RAG system?</b></summary>
 
 Bring your own inference responses in the dataset. Bedrock skips the invoke step.
+
+</details>
+
+<details><summary><b>What is query expansion?</b></summary>
+
+Adding synonyms, related terms or a hypothetical answer (HyDE) to the query with a small model before retrieval, to raise recall.
+
+</details>
+
+<details><summary><b>Multi-part questions retrieve poorly. Fix?</b></summary>
+
+Query decomposition: the KB `RetrieveAndGenerate` query decomposition setting (or a Lambda) splits the question into sub-queries and combines the results.
+
+</details>
+
+<details><summary><b>Answers must contain exact figures (balances, counts). Pattern?</b></summary>
+
+Text-to-SQL: the model generates SQL (KB structured data store / `GenerateQuery`, or an agent tool on Athena/Aurora) and the app returns real query results. Read-only role, allowed tables, row limit.
+
+</details>
+
+<details><summary><b>Metadata to add for freshness and source attribution?</b></summary>
+
+Timestamps (last updated, effective date), author and source URI, and domain tags such as `tenant_id`, in the `.metadata.json` sidecar files.
 
 </details>
 
@@ -592,6 +628,18 @@ Strands: a single agent's tool loop. Agent Squad: intent classification and rout
 
 </details>
 
+<details><summary><b>Three stopping conditions for an agent loop?</b></summary>
+
+A maximum number of iterations, a token/cost budget per task, and a wall-clock timeout; plus stop as soon as a goal check passes.
+
+</details>
+
+<details><summary><b>Limit what an agent's tools can do?</b></summary>
+
+A least-privilege IAM role per tool, permissions boundaries, AgentCore Policy (Cedar), Guardrails on tool input/output, and human approval (`.waitForTaskToken`) before irreversible actions.
+
+</details>
+
 ---
 
 ## Cost and performance
@@ -686,6 +734,42 @@ Yes, and the count matches what you'd be billed.
 
 </details>
 
+<details><summary><b>What is model cascading?</b></summary>
+
+A cheap model answers first; escalate to a larger model only when confidence is low, a validator fails, or the query is complex.
+
+</details>
+
+<details><summary><b>Ensemble vs cascading?</b></summary>
+
+Ensemble: several models answer and you combine them (vote or judge) for accuracy, at higher cost. Cascading: escalate only when needed, to save cost.
+
+</details>
+
+<details><summary><b>Exact-match (deterministic) caching: key and condition?</b></summary>
+
+Hash the normalized prompt + model ID + parameters and look it up in DynamoDB/ElastiCache. Only safe with repeatable output (`temperature = 0`) and a TTL.
+
+</details>
+
+<details><summary><b>Circuit breaker for a model in Step Functions?</b></summary>
+
+Health state in DynamoDB; a Choice state skips to the fallback when the circuit is open; repeated Catch hits open it; after a cool-down it goes half-open to test.
+
+</details>
+
+<details><summary><b>Graceful degradation order when the primary model fails?</b></summary>
+
+Cross-Region inference profile → smaller model or another provider → cached answer → retrieval-only answer → friendly error. Switch with an AppConfig flag.
+
+</details>
+
+<details><summary><b>Why scale LLM endpoints on concurrency or tokens instead of CPU?</b></summary>
+
+LLMs are bound by GPU memory (weights + KV cache) and token throughput, so CPU doesn't reflect load. Keep warm capacity: large models take minutes to load.
+
+</details>
+
 ---
 
 ## Monitoring and evaluation
@@ -765,6 +849,30 @@ GuardDuty AI Protection.
 <details><summary><b>What's replacing the X-Ray SDK?</b></summary>
 
 OpenTelemetry (ADOT). The X-Ray SDK/daemon has been in maintenance mode since Feb 2026.
+
+</details>
+
+<details><summary><b>What is a golden dataset for?</b></summary>
+
+Curated prompts with approved answers, re-run on every prompt or model change to catch hallucinations and regressions.
+
+</details>
+
+<details><summary><b>Response stops mid-sentence and `stopReason` is `max_tokens`. Fix?</b></summary>
+
+Truncation: raise `maxTokens`, ask for shorter output, or continue in a follow-up call.
+
+</details>
+
+<details><summary><b>What is an automated quality gate?</b></summary>
+
+A CI/CD step that blocks deployment when evaluation scores, hallucination rate or latency miss thresholds.
+
+</details>
+
+<details><summary><b>Check production user flows continuously with scripted conversations?</b></summary>
+
+CloudWatch Synthetics canaries.
 
 </details>
 
@@ -923,5 +1031,29 @@ Fairness, explainability, privacy & security, safety, controllability, veracity 
 <details><summary><b>Give a workforce access only to approved models across accounts?</b></summary>
 
 IAM Identity Center permission sets listing the approved model ARNs.
+
+</details>
+
+<details><summary><b>What is a GenAI gateway?</b></summary>
+
+A central layer (API Gateway + Lambda) in front of all models: auth, routing, Guardrails, token counting and quotas per team, logging. Teams never call models directly.
+
+</details>
+
+<details><summary><b>Track which data sources fed a GenAI app, for compliance?</b></summary>
+
+Register them in the Glue Data Catalog (lineage), store source metadata with each chunk for citations, and audit changes with CloudTrail.
+
+</details>
+
+<details><summary><b>Encrypt prompts or documents client-side before storing them?</b></summary>
+
+AWS Encryption SDK (envelope encryption with KMS keys).
+
+</details>
+
+<details><summary><b>Let teams self-serve only approved GenAI stacks?</b></summary>
+
+AWS Service Catalog products (pre-approved CloudFormation templates).
 
 </details>

@@ -6,7 +6,7 @@ Condensed study notes for the **AWS Certified Generative AI Developer – Profes
 
 ⚡ **[AIP-C01_Short_Notes.md](AIP-C01_Short_Notes.md)**: a short revision sheet for the days before the exam
 
-🃏 **[AIP-C01_Flashcards.md](AIP-C01_Flashcards.md)**: 144 flashcards (also as [CSV for Anki](AIP-C01_Flashcards.csv))
+🃏 **[AIP-C01_Flashcards.md](AIP-C01_Flashcards.md)**: 166 flashcards (also as [CSV for Anki](AIP-C01_Flashcards.csv))
 
 🏗️ **[AIP-C01_Architecture_Diagrams.md](AIP-C01_Architecture_Diagrams.md)**: 10 reference architectures for the patterns the practice exams tested most
 
