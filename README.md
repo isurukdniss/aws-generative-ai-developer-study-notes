@@ -10,12 +10,16 @@ Condensed study notes for the **AWS Certified Generative AI Developer – Profes
 
 🏗️ **[AIP-C01_Architecture_Diagrams.md](AIP-C01_Architecture_Diagrams.md)**: 10 reference architectures for the patterns the practice exams tested most
 
+🖼️ **[AIP-C01_Bedrock_Visual_Guide.md](AIP-C01_Bedrock_Visual_Guide.md)**: 28 diagrams covering everything the notes say about Amazon Bedrock (APIs, customization, Knowledge Bases, Guardrails, caching, inference options, AgentCore, monitoring), each with a one-line memory hook; PNG copies in [diagrams/bedrock](diagrams/bedrock/)
+
 λ **[AWS_Lambda_Notes.md](AWS_Lambda_Notes.md)**: a deep dive on AWS Lambda, written from the Lambda Developer Guide
 
 🚪 **[AWS_API_Gateway_Notes.md](AWS_API_Gateway_Notes.md)**: a deep dive on Amazon API Gateway, written from the API Gateway Developer Guide
 
 🔀 **[AWS_Step_Functions_Notes.md](AWS_Step_Functions_Notes.md)**: a deep dive on AWS Step Functions, written from the Step Functions Developer Guide
+
 🔭 **[AWS_GenAI_Observability_Notes.md](AWS_GenAI_Observability_Notes.md)**: a deep dive on monitoring, tracing, logging, auditing and evaluating GenAI workloads (Bedrock metrics and logs, CloudTrail, OpenTelemetry/X-Ray, AgentCore Observability, CloudWatch GenAI Observability), written from the Bedrock, AgentCore and CloudWatch guides
+
 🗺️ **[AIP-C01_Exam_Guide_Coverage.md](AIP-C01_Exam_Guide_Coverage.md)**: every task in the official exam guide mapped to these notes, with gap-filler notes, in-scope services to know and out-of-scope services to rule out
 
 ## What's inside
