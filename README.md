@@ -26,6 +26,9 @@ Study notes, flashcards, service deep dives and visual guides for the **AWS Cert
     ├── knowledge-bases-vector-stores.md
     ├── genai-architecture-patterns.md
     ├── agentic-ai-agentcore.md
+    ├── lambda.md
+    ├── api-gateway.md
+    ├── step-functions.md
     └── diagrams/               PNG copy of every diagram, one folder per guide
 ```
 
@@ -59,6 +62,9 @@ Each diagram is Mermaid, so it renders on GitHub. Each one has a one-line memory
 | 📚 [knowledge-bases-vector-stores.md](visual-guides/knowledge-bases-vector-stores.md) | 32 | RAG, Knowledge Bases (types, ingestion, chunking, metadata, retrieval APIs, evaluation) and vector stores (choosing one, HNSW, OpenSearch sizing, S3 Vectors, pgvector, DynamoDB vectors) |
 | 🧩 [genai-architecture-patterns.md](visual-guides/genai-architecture-patterns.md) | 32 | GenAI patterns and the AWS tools that build them: the AWS GenAI stack, RAG and hosting choices, tool use and MCP, memory, the five LLM workflows, specialized agents, caching, resilience, inference options. Checked against AWS Prescriptive Guidance |
 | 🤖 [agentic-ai-agentcore.md](visual-guides/agentic-ai-agentcore.md) | 31 | Agents and AgentCore: the agent loop, planning (CoT, ReAct, ReWOO), frameworks, memory, MCP and A2A, harness vs Runtime, sessions, inbound/outbound auth, Gateway targets, Cedar policy, built-in tools, evaluations, Agents Classic (action groups, traces, memory, supervisors) |
+| λ [lambda.md](visual-guides/lambda.md) | 21 | Lambda: compute types, limits, invocation models, async failure handling, SQS and stream event sources, concurrency, cold starts, streaming, durable functions, aliases and canaries, VPC access, GenAI roles |
+| 🚪 [api-gateway.md](visual-guides/api-gateway.md) | 19 | API Gateway: REST vs HTTP vs WebSocket, endpoint types, integrations, the life of a request, auth, throttling and usage plans, caching, stages and canaries, streaming, the 29 s limit, private APIs, WebSockets, GenAI patterns |
+| 🔀 [step-functions.md](visual-guides/step-functions.md) | 23 | Step Functions: Standard vs Express, states, the three integration patterns, callbacks, Bedrock and AgentCore steps, data flow, Retry/Catch, Map, redrive, and GenAI workflows (prompt chaining, ReAct loop, model fallback, bulk embedding, fine-tuning) |
 
 ## Service deep dives
 

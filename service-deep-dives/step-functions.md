@@ -1,5 +1,7 @@
 # AWS Step Functions Notes
 
+> 🖼️ **Prefer pictures?** The [Step Functions visual guide](../visual-guides/step-functions.md) has diagrams of everything in these notes.
+
 Study notes on **AWS Step Functions** for the AIP-C01 exam, written from the [Step Functions Developer Guide](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html) (checked December 2026). Step Functions is the exam's answer whenever a GenAI workflow needs **retries, parallel steps, human approval, long waits or an auditable history**.
 
 > **Recent changes:** Bedrock AgentCore integrations (March 2026) and an **AgentCore `InvokeHarness` agent step** (June 2026), **workflows as MCP tools** through AgentCore Gateway, **variables and JSONata** (Nov 2024), HTTPS endpoint calls and the TestState API, and redrive.

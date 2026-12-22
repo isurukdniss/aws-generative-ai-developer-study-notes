@@ -1,5 +1,7 @@
 # AWS Lambda Notes
 
+> 🖼️ **Prefer pictures?** The [Lambda visual guide](../visual-guides/lambda.md) has diagrams of everything in these notes.
+
 Study notes on **AWS Lambda** for the AIP-C01 exam, written from the [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) (checked December 2026). Lambda is the glue in most GenAI architectures on the exam: tools, orchestration, pre- and post-processing, ingestion and API backends.
 
 > ⚠️ **Lambda changed after the exam was written.** The maximum timeout is now **30 minutes** (it was 15), and Lambda now has three compute types. Exam questions written earlier may still assume 15 minutes.

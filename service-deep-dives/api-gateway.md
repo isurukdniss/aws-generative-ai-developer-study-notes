@@ -1,5 +1,7 @@
 # Amazon API Gateway Notes
 
+> 🖼️ **Prefer pictures?** The [API Gateway visual guide](../visual-guides/api-gateway.md) has diagrams of everything in these notes.
+
 Study notes on **Amazon API Gateway** for the AIP-C01 exam, written from the [API Gateway Developer Guide](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) (checked December 2026). In GenAI architectures, API Gateway is the front door: it authenticates callers, validates and throttles requests, streams model output and fronts Lambda, Step Functions and other AWS services.
 
 > **Recent changes:** REST APIs now support **response streaming** (Nov 2025), **private integrations with ALBs** (Nov 2025), use as an **AgentCore Gateway target** (Dec 2025) and **JWT authorizers** (Nov 2026). **API Portal** (Nov 2026) discovers and documents APIs across an organization.
