@@ -12,6 +12,8 @@ Condensed study notes for the **AWS Certified Generative AI Developer – Profes
 
 🖼️ **[AIP-C01_Bedrock_Visual_Guide.md](AIP-C01_Bedrock_Visual_Guide.md)**: 28 diagrams covering everything the notes say about Amazon Bedrock (APIs, customization, Knowledge Bases, Guardrails, caching, inference options, AgentCore, monitoring), each with a one-line memory hook; PNG copies in [diagrams/bedrock](diagrams/bedrock/)
 
+🧪 **[AIP-C01_SageMaker_Visual_Guide.md](AIP-C01_SageMaker_Visual_Guide.md)**: 27 diagrams covering everything the notes say about SageMaker AI (data prep, inference options, deployment guardrails, LLM hosting and scaling, Model Registry and MLOps, Clarify/Model Monitor/A2I with their replacements, governance), each with a memory hook; PNG copies in [diagrams/sagemaker](diagrams/sagemaker/)
+
 λ **[AWS_Lambda_Notes.md](AWS_Lambda_Notes.md)**: a deep dive on AWS Lambda, written from the Lambda Developer Guide
 
 🚪 **[AWS_API_Gateway_Notes.md](AWS_API_Gateway_Notes.md)**: a deep dive on Amazon API Gateway, written from the API Gateway Developer Guide
