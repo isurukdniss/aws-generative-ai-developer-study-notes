@@ -25,6 +25,7 @@ Study notes, flashcards, service deep dives and visual guides for the **AWS Cert
     ├── security-governance.md
     ├── knowledge-bases-vector-stores.md
     ├── genai-architecture-patterns.md
+    ├── agentic-ai-agentcore.md
     └── diagrams/               PNG copy of every diagram, one folder per guide
 ```
 
@@ -57,6 +58,7 @@ Each diagram is Mermaid, so it renders on GitHub. Each one has a one-line memory
 | 🔐 [security-governance.md](visual-guides/security-governance.md) | 29 | Shared responsibility, scoping matrix, defense in depth, prompt attacks, PII pipeline, identity, model access control, KMS, private networking, audit and compliance, responsible AI, safeguarded agents |
 | 📚 [knowledge-bases-vector-stores.md](visual-guides/knowledge-bases-vector-stores.md) | 32 | RAG, Knowledge Bases (types, ingestion, chunking, metadata, retrieval APIs, evaluation) and vector stores (choosing one, HNSW, OpenSearch sizing, S3 Vectors, pgvector, DynamoDB vectors) |
 | 🧩 [genai-architecture-patterns.md](visual-guides/genai-architecture-patterns.md) | 32 | GenAI patterns and the AWS tools that build them: the AWS GenAI stack, RAG and hosting choices, tool use and MCP, memory, the five LLM workflows, specialized agents, caching, resilience, inference options. Checked against AWS Prescriptive Guidance |
+| 🤖 [agentic-ai-agentcore.md](visual-guides/agentic-ai-agentcore.md) | 31 | Agents and AgentCore: the agent loop, planning (CoT, ReAct, ReWOO), frameworks, memory, MCP and A2A, harness vs Runtime, sessions, inbound/outbound auth, Gateway targets, Cedar policy, built-in tools, evaluations, Agents Classic (action groups, traces, memory, supervisors) |
 
 ## Service deep dives
 
