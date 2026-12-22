@@ -52,7 +52,7 @@ Each diagram is Mermaid, so it renders on GitHub. Each one has a one-line memory
 
 | Guide | Diagrams | Covers |
 |---|---|---|
-| 🏗️ [architecture-diagrams.md](visual-guides/architecture-diagrams.md) | 10 | End-to-end reference architectures for the scenarios the practice exams tested most |
+| 🏗️ [architecture-diagrams.md](visual-guides/architecture-diagrams.md) | 10 | End-to-end reference architectures for the scenarios the practice exams tested most, drawn in layers with numbered request paths, exam cues, picks and traps |
 | 🖼️ [bedrock.md](visual-guides/bedrock.md) | 28 | Amazon Bedrock: APIs, customization, Knowledge Bases, Guardrails, caching, inference options, AgentCore, monitoring |
 | 🧪 [sagemaker.md](visual-guides/sagemaker.md) | 27 | SageMaker AI: data prep, inference options, deployment guardrails, LLM hosting and scaling, Model Registry and MLOps, Clarify / Model Monitor / A2I and their replacements, governance |
 | 🔐 [security-governance.md](visual-guides/security-governance.md) | 29 | Shared responsibility, scoping matrix, defense in depth, prompt attacks, PII pipeline, identity, model access control, KMS, private networking, audit and compliance, responsible AI, safeguarded agents |
