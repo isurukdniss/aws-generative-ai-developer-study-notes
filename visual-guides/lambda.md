@@ -2,7 +2,7 @@
 
 Pictures of everything in the [Lambda deep dive](../service-deep-dives/lambda.md), which was written from the AWS Lambda Developer Guide. Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/lambda/`](diagrams/lambda/).
 
-**Related guides:** [api-gateway.md](api-gateway.md) · [step-functions.md](step-functions.md) · Lambda in end-to-end designs: [architecture-diagrams.md](architecture-diagrams.md)
+**Related guides:** [api-gateway.md](api-gateway.md) · [step-functions.md](step-functions.md) · [sqs-sns.md](sqs-sns.md) · Lambda in end-to-end designs: [architecture-diagrams.md](architecture-diagrams.md)
 
 **Colour key:** 🟦 control / configuration · 🟩 recommended / main path · 🟨 option to weigh · 🟥 trap or limit
 

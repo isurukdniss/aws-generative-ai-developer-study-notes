@@ -2,7 +2,7 @@
 
 Pictures of everything in the [Step Functions deep dive](../service-deep-dives/step-functions.md), which was written from the AWS Step Functions Developer Guide. Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/step-functions/`](diagrams/step-functions/).
 
-**Related guides:** [lambda.md](lambda.md) · [api-gateway.md](api-gateway.md) · the five LLM workflow patterns: [genai-architecture-patterns.md](genai-architecture-patterns.md) · human approval end to end: [architecture-diagrams.md](architecture-diagrams.md#5-step-functions-human-approval-and-long-running-genai-work)
+**Related guides:** [lambda.md](lambda.md) · [api-gateway.md](api-gateway.md) · [sqs-sns.md](sqs-sns.md) · the five LLM workflow patterns: [genai-architecture-patterns.md](genai-architecture-patterns.md) · human approval end to end: [architecture-diagrams.md](architecture-diagrams.md#5-step-functions-human-approval-and-long-running-genai-work)
 
 **Colour key:** 🟦 control / flow · 🟩 recommended / main path · 🟨 option to weigh · 🟥 trap, limit or failure path
 

@@ -32,6 +32,7 @@ Study notes, flashcards, service deep dives and visual guides for the **AWS Cert
     ├── lambda.md
     ├── api-gateway.md
     ├── step-functions.md
+    ├── sqs-sns.md
     └── diagrams/               PNG copy of every diagram, one folder per guide
 ```
 
@@ -68,6 +69,7 @@ Each diagram is Mermaid, so it renders on GitHub. Each one has a one-line memory
 | λ [lambda.md](visual-guides/lambda.md) | 21 | Lambda: compute types, limits, invocation models, async failure handling, SQS and stream event sources, concurrency, cold starts, streaming, durable functions, aliases and canaries, VPC access, GenAI roles |
 | 🚪 [api-gateway.md](visual-guides/api-gateway.md) | 19 | API Gateway: REST vs HTTP vs WebSocket, endpoint types, integrations, the life of a request, auth, throttling and usage plans, caching, stages and canaries, streaming, the 29 s limit, private APIs, WebSockets, GenAI patterns |
 | 🔀 [step-functions.md](visual-guides/step-functions.md) | 23 | Step Functions: Standard vs Express, states, the three integration patterns, callbacks, Bedrock and AgentCore steps, data flow, Retry/Catch, Map, redrive, and GenAI workflows (prompt chaining, ReAct loop, model fallback, bulk embedding, fine-tuning) |
+| 📬 [sqs-sns.md](visual-guides/sqs-sns.md) | 22 | SQS and SNS: queue vs topic, message lifecycle, visibility timeout, FIFO groups, fair queues, DLQs and redrive, Lambda in front of Bedrock, filtering, fan-out, troubleshooting, security, and GenAI patterns (async inference, document ingestion) |
 
 ## Service deep dives
 

@@ -1,5 +1,7 @@
 # Amazon SQS and SNS Notes
 
+> 🖼️ **Prefer pictures?** The [SQS and SNS visual guide](../visual-guides/sqs-sns.md) has diagrams of the main ideas in these notes.
+
 Study notes on **Amazon SQS** and **Amazon SNS** for the AIP-C01 exam, written from the [SQS Developer Guide](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html), the [SNS Developer Guide](https://docs.aws.amazon.com/sns/latest/dg/welcome.html) and the AWS [SQS, SNS or EventBridge decision guide](https://docs.aws.amazon.com/decision-guides/latest/sns-or-sqs-or-eventbridge/sns-or-sqs-or-eventbridge.html) (checked December 2026). SQS is the exam's answer for **buffering and decoupling** slow model calls. SNS is the answer for **telling several subscribers, or people, that something happened**.
 
 > **Recent changes:** SQS **fair queues** for multi-tenant workloads (July 2025), SQS messages up to **1 MiB** (was 256 KB), SNS messages up to **1 MiB** if you raise the topic's limit, and SNS **message data protection closed to new customers** (April 30, 2026).

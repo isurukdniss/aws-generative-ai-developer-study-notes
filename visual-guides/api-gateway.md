@@ -2,7 +2,7 @@
 
 Pictures of everything in the [API Gateway deep dive](../service-deep-dives/api-gateway.md), which was written from the Amazon API Gateway Developer Guide. Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/api-gateway/`](diagrams/api-gateway/).
 
-**Related guides:** [lambda.md](lambda.md) · [step-functions.md](step-functions.md) · API Gateway in end-to-end designs: [architecture-diagrams.md](architecture-diagrams.md)
+**Related guides:** [lambda.md](lambda.md) · [step-functions.md](step-functions.md) · [sqs-sns.md](sqs-sns.md) · API Gateway in end-to-end designs: [architecture-diagrams.md](architecture-diagrams.md)
 
 **Colour key:** 🟦 control / configuration · 🟩 recommended / main path · 🟨 option to weigh · 🟥 trap or limit
 
