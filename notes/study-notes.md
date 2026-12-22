@@ -501,7 +501,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
   - **Storage autoscaling** triggers when free space is ≤10% for at least 5 minutes, the previous storage optimization has finished, and there have been fewer than 4 storage changes in 24 hours. (The course's "6 hours since the last change" is the older rule.)
   - It grows by the largest of 10 GiB, 10% of current storage, or the predicted growth for the next 7 hours.
 - **Pattern:** RDS holds the structured or vector index and points to large unstructured content in S3.
-- **Aurora:** 6 copies across 3 AZs, up to 15 read replicas, failover in under 30 s, writer and reader endpoints, Backtrack.
+- **Aurora:** 6 copies across 3 AZs, up to 15 read replicas, failover typically under 60 s (often under 30 s), writer and reader endpoints, Backtrack.
   - The cluster volume grows automatically up to **256 TiB on specific engine versions** (128 TiB on older ones). You pay only for the space used.
 - **Aurora PostgreSQL + `pgvector`:** a vector column type with cosine, L2 and inner-product distance and IVF/HNSW. Best when you need **SQL joins, complex filters and transactions alongside vectors**, for small to medium RAG on mostly structured data.
   - **To use it as a Bedrock KB store:** pgvector **0.5.0 or later** (for HNSW), the **RDS Data API enabled**, and an HNSW index with the cosine operator on the embedding column. Credentials go in Secrets Manager.
@@ -518,9 +518,9 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
   - The `SearchVectors` API (ANN), with COSINE (the safe default for text embeddings), EUCLIDEAN or DOT_PRODUCT.
   - Up to **5 per table (adjustable to 20)**. Up to **4,096 dimensions**; writes with the wrong dimension count are rejected.
   - **On-demand mode only.** Not readable via Query, Scan, PartiQL or **DAX**.
-  - Filters: the vector index **partition key accepts equality only**; inline filter attributes accept `=`, `<>` and `IN`, and number attributes also accept range operators.
+  - Filters: the vector index **partition key accepts equality only**; inline filter attributes accept `=`, `<>` and `IN`, combined with `AND`, `OR` and `NOT`, and number attributes also accept range operators and `BETWEEN`.
   - Defined through `CreateTable`/`UpdateTable` (`VectorIndexes`). Distance function and projection are fixed at creation.
-  - The course's "16 MB response limit with no pagination" isn't confirmed on the pages I read.
+  - `TopK` is at most **100** per request, and a response is limited to **16 MB** with no pagination.
   - Choose it when your operational data and chat history already live in DynamoDB, so you need no separate vector database or sync pipeline.
 - **Zero-ETL DynamoDB → OpenSearch** lets DynamoDB data feed a Bedrock KB.
 
