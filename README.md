@@ -14,6 +14,8 @@ Condensed study notes for the **AWS Certified Generative AI Developer – Profes
 
 🧪 **[AIP-C01_SageMaker_Visual_Guide.md](AIP-C01_SageMaker_Visual_Guide.md)**: 27 diagrams covering everything the notes say about SageMaker AI (data prep, inference options, deployment guardrails, LLM hosting and scaling, Model Registry and MLOps, Clarify/Model Monitor/A2I with their replacements, governance), each with a memory hook; PNG copies in [diagrams/sagemaker](diagrams/sagemaker/)
 
+🔐 **[AIP-C01_Security_Governance_Visual_Guide.md](AIP-C01_Security_Governance_Visual_Guide.md)**: 29 diagrams on security and governance (shared responsibility, scoping matrix, defense in depth, prompt attacks, PII pipeline, identity, model access control, KMS, private networking, audit and compliance, responsible AI, safeguarded agents), each with a memory hook; PNG copies in [diagrams/security](diagrams/security/)
+
 λ **[AWS_Lambda_Notes.md](AWS_Lambda_Notes.md)**: a deep dive on AWS Lambda, written from the Lambda Developer Guide
 
 🚪 **[AWS_API_Gateway_Notes.md](AWS_API_Gateway_Notes.md)**: a deep dive on Amazon API Gateway, written from the API Gateway Developer Guide
