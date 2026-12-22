@@ -18,6 +18,8 @@ Condensed study notes for the **AWS Certified Generative AI Developer – Profes
 
 📚 **[AIP-C01_Knowledge_Bases_Vector_Stores_Visual_Guide.md](AIP-C01_Knowledge_Bases_Vector_Stores_Visual_Guide.md)**: 32 diagrams on RAG, Bedrock Knowledge Bases and vector stores (KB types, ingestion, chunking, metadata, embeddings, retrieval APIs, retrieval fixes, evaluation, choosing a store, HNSW, OpenSearch sizing, S3 Vectors, pgvector, DynamoDB vectors), each with a memory hook; PNG copies in [diagrams/kb-vector](diagrams/kb-vector/)
 
+🧩 **[AIP-C01_GenAI_Architecture_Patterns_Visual_Guide.md](AIP-C01_GenAI_Architecture_Patterns_Visual_Guide.md)**: 32 diagrams of GenAI architecture patterns and the AWS tools that build them (the AWS GenAI stack, agency levels, adaptation ladder, RAG and hosting choices, tool use and MCP, memory, the five LLM workflows and their event-driven versions, specialized agents, model coordination, caching, resilience, sync vs async, inference options), checked against AWS Prescriptive Guidance and the AWS decision guide; PNG copies in [diagrams/patterns](diagrams/patterns/)
+
 λ **[AWS_Lambda_Notes.md](AWS_Lambda_Notes.md)**: a deep dive on AWS Lambda, written from the Lambda Developer Guide
 
 🚪 **[AWS_API_Gateway_Notes.md](AWS_API_Gateway_Notes.md)**: a deep dive on Amazon API Gateway, written from the API Gateway Developer Guide
