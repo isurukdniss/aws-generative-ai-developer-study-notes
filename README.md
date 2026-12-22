@@ -18,6 +18,7 @@ Study notes, flashcards, service deep dives and visual guides for the **AWS Cert
 │   ├── api-gateway.md
 │   ├── step-functions.md
 │   ├── sqs-sns.md
+│   ├── sagemaker-ai.md
 │   └── genai-observability.md
 └── visual-guides/          Mermaid diagrams with memory hooks
     ├── architecture-diagrams.md
@@ -75,6 +76,7 @@ Each diagram is Mermaid, so it renders on GitHub. Each one has a one-line memory
 | 🚪 [api-gateway.md](service-deep-dives/api-gateway.md) | The Amazon API Gateway Developer Guide |
 | 🔀 [step-functions.md](service-deep-dives/step-functions.md) | The AWS Step Functions Developer Guide |
 | 📬 [sqs-sns.md](service-deep-dives/sqs-sns.md) | The Amazon SQS and Amazon SNS Developer Guides, and the SQS / SNS / EventBridge decision guide |
+| 🧠 [sagemaker-ai.md](service-deep-dives/sagemaker-ai.md) | The Amazon SageMaker AI Developer Guide |
 | 🔭 [genai-observability.md](service-deep-dives/genai-observability.md) | The Bedrock, AgentCore and CloudWatch guides: metrics, invocation logs, CloudTrail, OpenTelemetry / X-Ray, AgentCore Observability, CloudWatch GenAI Observability |
 
 ## What's inside
