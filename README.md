@@ -13,7 +13,8 @@ Study notes, flashcards, service deep dives and visual guides for the **AWS Cert
 ├── flashcards/
 │   ├── flashcards.md           166 cards to read
 │   └── flashcards.csv          the same cards, ready to import into Anki
-├── service-deep-dives/     supporting services, written from the AWS developer guides
+├── service-deep-dives/     one service per file, written from the AWS developer guides
+│   ├── bedrock.md
 │   ├── lambda.md
 │   ├── api-gateway.md
 │   ├── step-functions.md
@@ -72,6 +73,7 @@ Each diagram is Mermaid, so it renders on GitHub. Each one has a one-line memory
 
 | File | Written from |
 |---|---|
+| 🪨 [bedrock.md](service-deep-dives/bedrock.md) | The Amazon Bedrock User Guide |
 | λ [lambda.md](service-deep-dives/lambda.md) | The AWS Lambda Developer Guide |
 | 🚪 [api-gateway.md](service-deep-dives/api-gateway.md) | The Amazon API Gateway Developer Guide |
 | 🔀 [step-functions.md](service-deep-dives/step-functions.md) | The AWS Step Functions Developer Guide |
