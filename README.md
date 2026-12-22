@@ -16,6 +16,8 @@ Condensed study notes for the **AWS Certified Generative AI Developer – Profes
 
 🔐 **[AIP-C01_Security_Governance_Visual_Guide.md](AIP-C01_Security_Governance_Visual_Guide.md)**: 29 diagrams on security and governance (shared responsibility, scoping matrix, defense in depth, prompt attacks, PII pipeline, identity, model access control, KMS, private networking, audit and compliance, responsible AI, safeguarded agents), each with a memory hook; PNG copies in [diagrams/security](diagrams/security/)
 
+📚 **[AIP-C01_Knowledge_Bases_Vector_Stores_Visual_Guide.md](AIP-C01_Knowledge_Bases_Vector_Stores_Visual_Guide.md)**: 32 diagrams on RAG, Bedrock Knowledge Bases and vector stores (KB types, ingestion, chunking, metadata, embeddings, retrieval APIs, retrieval fixes, evaluation, choosing a store, HNSW, OpenSearch sizing, S3 Vectors, pgvector, DynamoDB vectors), each with a memory hook; PNG copies in [diagrams/kb-vector](diagrams/kb-vector/)
+
 λ **[AWS_Lambda_Notes.md](AWS_Lambda_Notes.md)**: a deep dive on AWS Lambda, written from the Lambda Developer Guide
 
 🚪 **[AWS_API_Gateway_Notes.md](AWS_API_Gateway_Notes.md)**: a deep dive on Amazon API Gateway, written from the API Gateway Developer Guide
