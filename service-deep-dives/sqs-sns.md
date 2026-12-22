@@ -279,13 +279,13 @@ Lambda polls the queue through an **event source mapping** and deletes messages 
 | Model | Queue, pull | Pub/sub, push | Event bus, **rules** → targets | Ordered **stream**, pull |
 | Consumers per message | One | Many | Many | Many, each at its own position |
 | Filtering | None | Attributes or body | **Richest** content patterns | None built in |
-| Order | FIFO queues | FIFO topics | **None** | Per shard |
+| Order | FIFO queues | FIFO topics | **None** with rules | Per shard |
 | Replay | No (DLQ redrive only) | FIFO topics | **Archive and replay** | **Yes**, within retention |
 | Retries | Until retention or `maxReceiveCount` | Up to 23 days | **24 hours, 185 attempts** | Until the record expires |
 | Pick it for | Buffering, worker pools | High fan-out, email/SMS/push | **AWS service and SaaS events**, schedules, cross-account routing | Real-time analytics, high-volume token or click streams |
 
 - **AWS service state changes** (a Bedrock batch or customization job finishing) arrive in **EventBridge**. A rule can then send them to SNS to notify people.
-- **Need ordering?** EventBridge is out.
+- **Need ordering?** EventBridge rules are out. (The new **Custom Event Bus** has FIFO subscribers; see the [EventBridge notes](eventbridge.md#9-the-new-custom-event-bus).)
 - **Need email or SMS?** SNS.
 - **Need the work to wait for a slow consumer?** SQS.
 

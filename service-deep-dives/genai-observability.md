@@ -183,6 +183,7 @@ Bedrock sends **state-change events** (best effort, near real time) for:
 
 - **Model customization jobs** (fine-tuning, continued pre-training, distillation)
 - **Batch inference jobs**
+- **Bedrock Data Automation jobs** (created, succeeded, failed)
 
 Use a rule → SNS / Lambda / Step Functions to react, instead of polling `GetModelCustomizationJob` / `GetModelInvocationJob` (saves API rate limit). Receiving AWS events is free.
 

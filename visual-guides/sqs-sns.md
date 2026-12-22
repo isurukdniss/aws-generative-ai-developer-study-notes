@@ -115,7 +115,7 @@ flowchart TD
     A -->|"Ordered stream that many<br/>readers can replay"| K["🟩 Kinesis Data Streams<br/>real-time analytics"]
     SQS -.- X1["🟥 No routing by content"]
     SNS -.- X2["🟥 No storage<br/>(FIFO topics can archive)"]
-    EB -.- X3["🟥 No ordering"]
+    EB -.- X3["🟥 No ordering<br/>with rules"]
     K -.- X4["🟥 No built-in filtering"]
 
     classDef ctrl fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
