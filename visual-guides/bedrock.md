@@ -1,6 +1,6 @@
 # Amazon Bedrock Visual Guide
 
-Pictures of everything the [study notes](AIP-C01_Study_Notes.md) cover about Amazon Bedrock. Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/bedrock/`](diagrams/bedrock/) for offline study or printing.
+Pictures of everything the [study notes](../notes/study-notes.md) cover about Amazon Bedrock. Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/bedrock/`](diagrams/bedrock/) for offline study or printing.
 
 **Colour key used throughout:** 🟦 control plane / setup · 🟩 runtime / recommended · 🟨 option to weigh · 🟥 limit, trap or legacy
 

@@ -1,6 +1,6 @@
 # Amazon SageMaker AI Visual Guide
 
-Pictures of everything the [study notes](AIP-C01_Study_Notes.md) cover about Amazon SageMaker AI (mainly [section 9](AIP-C01_Study_Notes.md#9-managing-models-with-sagemaker-ai), plus the SageMaker parts of sections 4, 8, 11, 13 and 17). Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/sagemaker/`](diagrams/sagemaker/).
+Pictures of everything the [study notes](../notes/study-notes.md) cover about Amazon SageMaker AI (mainly [section 9](../notes/study-notes.md#9-managing-models-with-sagemaker-ai), plus the SageMaker parts of sections 4, 8, 11, 13 and 17). Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/sagemaker/`](diagrams/sagemaker/).
 
 **Colour key:** 🟦 setup / governance · 🟩 recommended / current · 🟨 option to weigh · 🟥 limit, trap, or closed to new customers
 

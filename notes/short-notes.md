@@ -1,6 +1,6 @@
 # AIP-C01 Short Notes
 
-A one-sitting revision sheet for the **AWS Certified Generative AI Developer – Professional** exam. It condenses [AIP-C01_Study_Notes.md](AIP-C01_Study_Notes.md); see that file for details and context.
+A one-sitting revision sheet for the **AWS Certified Generative AI Developer – Professional** exam. It condenses [study-notes.md](study-notes.md); see that file for details and context.
 
 > **Exam:** 75 questions, ~170 min, $300. Read the **Well-Architected Generative AI Lens**.
 > ⚠️ **Changed since the exam was written:** Kendra, Q Business and Bedrock Agents (classic) are **closed to new customers**. The exam may still expect them; the current answers are Managed KBs, AWS Quick and AgentCore.

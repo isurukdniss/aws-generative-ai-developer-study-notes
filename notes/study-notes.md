@@ -1,7 +1,7 @@
 # AWS Certified Generative AI Developer – Professional (AIP-C01)
 ## Study Notes (condensed from the course slides)
 
-> **Exam format:** 75 questions (**65 scored + 10 unscored**, not identified), ~170 min (3 hrs). Multiple choice and multiple response; no penalty for guessing. Scaled score 100–1,000, **pass = 750**, compensatory (pass overall, not per domain). Domain weights: **D1 31%, D2 26%, D3 20%, D4 12%, D5 11%**. Aim for 2–2.5 min/question; flag and come back. $300. See the [exam guide coverage map](AIP-C01_Exam_Guide_Coverage.md).
+> **Exam format:** 75 questions (**65 scored + 10 unscored**, not identified), ~170 min (3 hrs). Multiple choice and multiple response; no penalty for guessing. Scaled score 100–1,000, **pass = 750**, compensatory (pass overall, not per domain). Domain weights: **D1 31%, D2 26%, D3 20%, D4 12%, D5 11%**. Aim for 2–2.5 min/question; flag and come back. $300. See the [exam guide coverage map](exam-guide-coverage.md).
 > **Target candidate:** 2+ yrs AWS/ML, 1+ yr hands-on GenAI. *Not* required: model training, advanced ML, feature engineering.
 > **Homework:** read the **AWS Well-Architected Generative AI Lens**; the exam references it directly.
 
@@ -1167,7 +1167,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 | History | Built-in, auditable execution history | None. **Enable CloudWatch Logs.** |
 | Use for | Order processing, ETL, human-in-the-loop | High-volume microservice APIs, stream processing |
 
-- State types: **Task** (calls 400+ AWS services through SDK integrations, plus HTTPS APIs; see [AWS_Step_Functions_Notes.md](AWS_Step_Functions_Notes.md)), **Choice**, **Parallel**, **Map** (the same step over many items), **Wait** (delay or approval), Pass, Succeed and Fail. Built-in retry and catch.
+- State types: **Task** (calls 400+ AWS services through SDK integrations, plus HTTPS APIs; see [step-functions.md](../service-deep-dives/step-functions.md)), **Choice**, **Parallel**, **Map** (the same step over many items), **Wait** (delay or approval), Pass, Succeed and Fail. Built-in retry and catch.
 - **Maximum payload: 256 KB per state transition** (both types). Store larger data in S3 and pass a pointer.
 
 ### Reference architectures
@@ -1178,7 +1178,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 
 | Option | Best for | Limits and notes |
 |---|---|---|
-| **Lambda** | Orchestration glue, KB calls, agent tools, pre/post-processing | **30-minute** maximum (15 when the exam was written). Default concurrency **1,000** per Region. Not for hosting models. See [AWS_Lambda_Notes.md](AWS_Lambda_Notes.md). |
+| **Lambda** | Orchestration glue, KB calls, agent tools, pre/post-processing | **30-minute** maximum (15 when the exam was written). Default concurrency **1,000** per Region. Not for hosting models. See [lambda.md](../service-deep-dives/lambda.md). |
 | **ECS/Fargate** (or EKS) | Long-running services, RAG ingestion pipelines, containerized apps | Fargate has no GPUs. Use ECS on EC2 for GPU hosting. |
 | **EC2** | Custom training and inference, self-hosted models | **Trainium = training**, **Inferentia = inference** (low-cost accelerators) |
 
@@ -1186,7 +1186,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 
 | Option | Choose when |
 |---|---|
-| **API Gateway HTTP API** | Simple, cheapest, low latency, JWT auth (REST APIs also support JWT authorizers since Nov 2026). See [AWS_API_Gateway_Notes.md](AWS_API_Gateway_Notes.md) |
+| **API Gateway HTTP API** | Simple, cheapest, low latency, JWT auth (REST APIs also support JWT authorizers since Nov 2026). See [api-gateway.md](../service-deep-dives/api-gateway.md) |
 | **API Gateway REST API** | You need **API keys, usage plans and quotas, per-client throttling**, WAF, request validation, caching |
 | **API Gateway WebSocket API** | Bidirectional streaming chat. Routes `$connect`, `$disconnect` and `$default`. **2-hour maximum connection** and **10-minute idle timeout**. Store connection IDs in **DynamoDB**. |
 | **Private API** | Internal only, reached through a VPC endpoint |
@@ -1273,7 +1273,7 @@ RAG mental model: (1) data source and type → (2) chunking strategy → (3) emb
 - Watch for **cross-account**, **data residency**, **least privilege**, **PII/PHI** and **document-level permissions** cues.
 - Prep resources: AWS Skill Builder (Standard Exam Prep Plan + the 20-question official practice set), the full practice exam, the official exam guide, the Well-Architected GenAI Lens. Take the practice exams repeatedly.
 - Before the exam, review evaluation metrics (ROUGE, BLEU, BERTScore) and any services that are new to you.
-- Check every exam-guide task against [AIP-C01_Exam_Guide_Coverage.md](AIP-C01_Exam_Guide_Coverage.md), which also lists in-scope services these notes barely cover and out-of-scope services to rule out.
+- Check every exam-guide task against [exam-guide-coverage.md](exam-guide-coverage.md), which also lists in-scope services these notes barely cover and out-of-scope services to rule out.
 
 ---
 

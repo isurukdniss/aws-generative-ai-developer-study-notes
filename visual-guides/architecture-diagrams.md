@@ -1,6 +1,6 @@
 # AIP-C01 Architecture Diagrams
 
-Ten reference architectures for the patterns the practice exams tested most. Each diagram has the exam cues that point to it and the traps to avoid. Details are in [the study notes](AIP-C01_Study_Notes.md), mostly [section 17](AIP-C01_Study_Notes.md#17-practice-exam-insights).
+Ten reference architectures for the patterns the practice exams tested most. Each diagram has the exam cues that point to it and the traps to avoid. Details are in [the study notes](../notes/study-notes.md), mostly [section 17](../notes/study-notes.md#17-practice-exam-insights).
 
 The diagrams are Mermaid, so they render directly on GitHub.
 

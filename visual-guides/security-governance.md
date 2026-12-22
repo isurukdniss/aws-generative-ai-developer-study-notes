@@ -1,6 +1,6 @@
 # Security and Governance Visual Guide
 
-Pictures of everything the [study notes](AIP-C01_Study_Notes.md) cover about security, identity, compliance, responsible AI and governance for GenAI on AWS. Most of it comes from sections [12](AIP-C01_Study_Notes.md#12-security-identity--compliance) and [11](AIP-C01_Study_Notes.md#11-governance-evaluation--qa), plus the Guardrails, PII, agent-safety and compliance parts of sections 3, 6 and 17. Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/security/`](diagrams/security/).
+Pictures of everything the [study notes](../notes/study-notes.md) cover about security, identity, compliance, responsible AI and governance for GenAI on AWS. Most of it comes from sections [12](../notes/study-notes.md#12-security-identity--compliance) and [11](../notes/study-notes.md#11-governance-evaluation--qa), plus the Guardrails, PII, agent-safety and compliance parts of sections 3, 6 and 17. Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/security/`](diagrams/security/).
 
 **Colour key:** 🟦 identity / governance control · 🟩 recommended · 🟨 option to weigh · 🟥 trap, limit, or out of scope
 

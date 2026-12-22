@@ -2,14 +2,14 @@
 
 Pictures of the common generative AI architecture patterns and the AWS tools that build each one. Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/patterns/`](diagrams/patterns/).
 
-**Sources.** The [study notes](AIP-C01_Study_Notes.md) (sections 1, 2, 6, 8 and 14 mostly), checked against three AWS documents:
+**Sources.** The [study notes](../notes/study-notes.md) (sections 1, 2, 6, 8 and 14 mostly), checked against three AWS documents:
 - Prescriptive Guidance, [Agentic AI patterns and workflows on AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/introduction.html): the agent patterns, the five LLM workflows and their event-driven versions.
 - Prescriptive Guidance, [Retrieval Augmented Generation options and architectures on AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/introduction.html): managed vs custom RAG and how to choose.
 - Decision guide, [Choosing a generative AI service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html) (last updated November 14, 2026): the three service layers and the hosting spectrum.
 
 > The Prescriptive Guidance examples use **Amazon Bedrock Agents**, which is now **Agents Classic** and closed to new customers (July 30, 2026). The diagrams here show **AgentCore** as the current home for agents and mention Agents Classic where older exam questions may still expect it.
 
-This guide is about **patterns**. For ten complete, exam-style architectures (chatbot, streaming, defense in depth, AgentCore in production and more), see [AIP-C01_Architecture_Diagrams.md](AIP-C01_Architecture_Diagrams.md).
+This guide is about **patterns**. For ten complete, exam-style architectures (chatbot, streaming, defense in depth, AgentCore in production and more), see [architecture-diagrams.md](architecture-diagrams.md).
 
 **Colour key:** 🟦 control / orchestration · 🟩 recommended / main path · 🟨 option to weigh · 🟥 trap, limit or closed to new customers
 

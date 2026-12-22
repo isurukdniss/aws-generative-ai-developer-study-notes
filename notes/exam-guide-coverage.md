@@ -19,7 +19,7 @@ This file maps every task in the official **AWS Certified Generative AI Develope
 9. [Out-of-scope services that appear in the notes](#9-out-of-scope-services-that-appear-in-the-notes)
 10. [Study plan by weight](#10-study-plan-by-weight)
 
-File shorthand: **SN** = [Study Notes](AIP-C01_Study_Notes.md), **AD** = [Architecture Diagrams](AIP-C01_Architecture_Diagrams.md), **λ** = [Lambda](AWS_Lambda_Notes.md), **APIGW** = [API Gateway](AWS_API_Gateway_Notes.md), **SFN** = [Step Functions](AWS_Step_Functions_Notes.md), **OBS** = [GenAI Observability](AWS_GenAI_Observability_Notes.md).
+File shorthand: **SN** = [Study Notes](study-notes.md), **AD** = [Architecture Diagrams](../visual-guides/architecture-diagrams.md), **λ** = [Lambda](../service-deep-dives/lambda.md), **APIGW** = [API Gateway](../service-deep-dives/api-gateway.md), **SFN** = [Step Functions](../service-deep-dives/step-functions.md), **OBS** = [GenAI Observability](../service-deep-dives/genai-observability.md).
 
 ---
 
@@ -173,7 +173,7 @@ File shorthand: **SN** = [Study Notes](AIP-C01_Study_Notes.md), **AD** = [Archit
 
 ## 7. Gaps filled in the study notes
 
-The first pass marked these skills as partly covered. Each gap is now filled in the [Study Notes](AIP-C01_Study_Notes.md):
+The first pass marked these skills as partly covered. Each gap is now filled in the [Study Notes](study-notes.md):
 
 | Gap | Exam guide skills | Now in |
 |---|---|---|

@@ -1,8 +1,8 @@
 # Knowledge Bases and Vector Stores Visual Guide
 
-Pictures of everything the [study notes](AIP-C01_Study_Notes.md) cover about RAG, Bedrock Knowledge Bases and vector stores: sections [2](AIP-C01_Study_Notes.md#2-rag-knowledge-bases-chunking--embeddings) and [5](AIP-C01_Study_Notes.md#5-vector-stores--databases), the vector store cheat sheet in section 14, and the tested details in 17.4 and 17.5. Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/kb-vector/`](diagrams/kb-vector/).
+Pictures of everything the [study notes](../notes/study-notes.md) cover about RAG, Bedrock Knowledge Bases and vector stores: sections [2](../notes/study-notes.md#2-rag-knowledge-bases-chunking--embeddings) and [5](../notes/study-notes.md#5-vector-stores--databases), the vector store cheat sheet in section 14, and the tested details in 17.4 and 17.5. Each diagram has a one-line **memory hook** underneath. The diagrams are Mermaid, so they render on GitHub; PNG copies are in [`diagrams/kb-vector/`](diagrams/kb-vector/).
 
-The [Bedrock Visual Guide](AIP-C01_Bedrock_Visual_Guide.md) has the one-page overview of Knowledge Bases; this guide goes a level deeper.
+The [Bedrock Visual Guide](bedrock.md) has the one-page overview of Knowledge Bases; this guide goes a level deeper.
 
 **Colour key:** 🟦 setup / ingestion · 🟩 recommended / query time · 🟨 option to weigh · 🟥 trap, limit or closed to new customers
 

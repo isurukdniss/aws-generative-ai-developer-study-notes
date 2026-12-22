@@ -1,8 +1,8 @@
 # AIP-C01 Flashcards
 
-166 flashcards for the **AWS Certified Generative AI Developer – Professional** exam, built from [the study notes](AIP-C01_Study_Notes.md). Try to answer before you expand each card.
+166 flashcards for the **AWS Certified Generative AI Developer – Professional** exam, built from [the study notes](../notes/study-notes.md). Try to answer before you expand each card.
 
-To study them with spaced repetition, import [`AIP-C01_Flashcards.csv`](AIP-C01_Flashcards.csv) into Anki (File → Import; fields: Front, Back, Tags; *Allow HTML* on).
+To study them with spaced repetition, import [`flashcards.csv`](flashcards.csv) into Anki (File → Import; fields: Front, Back, Tags; *Allow HTML* on).
 
 ## Topics
 
