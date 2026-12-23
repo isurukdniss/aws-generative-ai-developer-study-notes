@@ -35,6 +35,7 @@ Study notes, flashcards, service deep dives and visual guides for the **AWS Cert
     ├── api-gateway.md
     ├── step-functions.md
     ├── sqs-sns.md
+    ├── databases.md
     └── diagrams/               PNG copy of every diagram, one folder per guide
 ```
 
@@ -72,6 +73,7 @@ Each diagram is Mermaid, so it renders on GitHub. Each one has a one-line memory
 | 🚪 [api-gateway.md](visual-guides/api-gateway.md) | 19 | API Gateway: REST vs HTTP vs WebSocket, endpoint types, integrations, the life of a request, auth, throttling and usage plans, caching, stages and canaries, streaming, the 29 s limit, private APIs, WebSockets, GenAI patterns |
 | 🔀 [step-functions.md](visual-guides/step-functions.md) | 23 | Step Functions: Standard vs Express, states, the three integration patterns, callbacks, Bedrock and AgentCore steps, data flow, Retry/Catch, Map, redrive, and GenAI workflows (prompt chaining, ReAct loop, model fallback, bulk embedding, fine-tuning) |
 | 📬 [sqs-sns.md](visual-guides/sqs-sns.md) | 22 | SQS and SNS: queue vs topic, message lifecycle, visibility timeout, FIFO groups, fair queues, DLQs and redrive, Lambda in front of Bedrock, filtering, fan-out, troubleshooting, security, and GenAI patterns (async inference, document ingestion) |
+| 🗄️ [databases.md](visual-guides/databases.md) | 28 | AWS databases: choosing one, Knowledge Base stores, Multi-AZ vs replicas, Aurora serverless and global, pgvector, Data API vs RDS Proxy, DynamoDB chat history, vectors and Streams, caching (semantic, exact, prompt), Neptune and GraphRAG, text-to-SQL, zero-ETL, security |
 
 ## Service deep dives
 

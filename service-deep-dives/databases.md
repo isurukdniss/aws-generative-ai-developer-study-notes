@@ -1,12 +1,14 @@
 # AWS Databases Notes
 
+> 🖼️ **Prefer pictures?** The [databases visual guide](../visual-guides/databases.md) has diagrams of the main ideas in these notes.
+
 Study notes on **AWS databases** for the AIP-C01 exam, written from the official AWS guides for each service (checked December 2026). They cover the seven database services on the [exam's in-scope list](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/aip-01-in-scope-services.html): **Aurora, RDS, DynamoDB, DynamoDB Streams, ElastiCache, DocumentDB and Neptune**. MemoryDB is included for comparison because it appears in semantic caching questions.
 
 The exam won't test you as a database administrator. It asks **which database fits a GenAI job**: storing vectors, chat history, cached answers, relationships or exact business facts.
 
 > **Recent changes:** DynamoDB now has built-in **vector indexes**. ElastiCache for Valkey has **vector, full-text and hybrid search**, and an optional **durability** mode. Older material that says "DynamoDB can't do vector search" or "ElastiCache always loses data" is out of date.
 
-> **Prefer pictures?** See diagrams 19–31 in [knowledge-bases-vector-stores.md](../visual-guides/knowledge-bases-vector-stores.md). OpenSearch and S3 Vectors aren't databases on the exam list, so they're covered in the [study notes](../notes/study-notes.md) instead.
+> OpenSearch and S3 Vectors aren't databases on the exam list, so they're covered in the [study notes](../notes/study-notes.md) and the [vector store diagrams](../visual-guides/knowledge-bases-vector-stores.md#19-choosing-a-vector-store) instead.
 
 ---
 
